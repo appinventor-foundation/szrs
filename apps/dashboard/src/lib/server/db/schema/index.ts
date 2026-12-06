@@ -6,4 +6,5 @@
 // `#lib` imports.
 export * from './demos';
 export * from './workspaces';
+export * from './study';
 export * from './auth';

@@ -27,6 +27,13 @@ One study today, a second one (App Inventor programs) planned, so every table ca
 | `study_assignments`  | item in a reviewer's list | user id, item id, position, assigned at, reassigned from (user id, nullable), first opened at, last opened at                                                                                                                             |
 | `study_reviews`      | submitted answer          | user id, item id, the seven answers (ratings as small integers 1 to 5 with a check constraint, concept count as an enum), the two optional comments, submitted at. Unique per (user, item).                                               |
 
+**As built (step 2, 2026-12-06).** `apps/dashboard/src/lib/server/db/schema/study.ts`, migration `drizzle/0005_burly_red_hulk.sql`. Changes from the table above, all from building it:
+
+- `study_participants` is keyed by (study, slot), with the account nullable: the imported lists name slots before an admin maps accounts to them. Assignments and reviews belong to the slot, so reassignment is a move between slots and the export needs no join to names.
+- The warm-up is position 0 of every list, an item of kind `warm-up`, so the next-item logic needs no special case; `warm_up_done_at` was dropped. `experience_asked_at` records that the experience question was answered even when left blank.
+- A review has a foreign key to its assignment (`ON DELETE RESTRICT`): only an item on the slot's list can be answered, and an answered item cannot be taken off it.
+- Checked in Postgres (`dashboard_test`, in a rolled-back transaction): a zoom twice in a study, two items at one position, a negative position, a review of an item not on the list, a rating of 6 and removing an answered assignment are all refused; two unmapped slots are allowed.
+
 Zod schemas for the forms and the import in `schemas/study.ts`, checked against the tables by a sibling of `demos.test.ts`. `resetDatabase()` in the e2e support truncates the four tables.
 
 ## 4. Where items and lists come from
