@@ -55,6 +55,13 @@ export interface ProgramSource {
 	expectedConcepts: [number, number];
 	/** Set for a composition of this many independent programs. */
 	composedOf?: number;
+	/**
+	 * How a programmer would arrange the stacks on screen: columns from left to right, each a list of
+	 * top-level stack positions (0-based, in `workspace` order) from top to bottom. Only pictures use
+	 * it (`pnpm baseline:screenshots`); the proxy drops positions, so the model never sees a layout.
+	 * Without it the stacks are drawn in one column.
+	 */
+	columns?: number[][];
 	workspace: Workspace;
 }
 
@@ -565,6 +572,7 @@ export const programs: ProgramSource[] = [
 		title: 'Greeting function',
 		description: 'A procedure that returns text, defined in one stack and called from another.',
 		expectedConcepts: [1, 2],
+		columns: [[1], [0]],
 		workspace: greeting
 	},
 	{
@@ -579,6 +587,7 @@ export const programs: ProgramSource[] = [
 		title: 'Larger of two numbers',
 		description: 'A procedure with two parameters and an if / else, then one call.',
 		expectedConcepts: [1, 2],
+		columns: [[1], [0]],
 		workspace: largest
 	},
 	{
@@ -586,6 +595,7 @@ export const programs: ProgramSource[] = [
 		title: 'Repeated value',
 		description: 'The number 7 in two separate loops that mean one thing: how many rounds.',
 		expectedConcepts: [1, 2],
+		columns: [[0], [1]],
 		workspace: repeatedValue
 	},
 	{
@@ -601,6 +611,7 @@ export const programs: ProgramSource[] = [
 		description:
 			'Three separate stacks (a roll, a score update, a reset); the order of stacks means nothing.',
 		expectedConcepts: [2, 3],
+		columns: [[0, 1], [2]],
 		workspace: diceGame
 	},
 	{
@@ -615,6 +626,7 @@ export const programs: ProgramSource[] = [
 		title: 'Quiz grader',
 		description: 'A grading procedure and a loop over two parallel lists of answers.',
 		expectedConcepts: [2, 3],
+		columns: [[1], [0]],
 		workspace: quiz
 	},
 	{
@@ -623,6 +635,7 @@ export const programs: ProgramSource[] = [
 		description:
 			'One procedure dispatching on an operator, with a divide-by-zero guard, and two calls.',
 		expectedConcepts: [1, 3],
+		columns: [[1, 2], [0]],
 		workspace: calculator
 	},
 	{
@@ -638,6 +651,7 @@ export const programs: ProgramSource[] = [
 		description:
 			'Deposit and withdraw procedures over one balance, and a main sequence using them.',
 		expectedConcepts: [3, 4],
+		columns: [[2], [0, 1]],
 		workspace: bankAccount
 	},
 	{
@@ -653,6 +667,7 @@ export const programs: ProgramSource[] = [
 		description:
 			'Five stacks: add, complete and show tasks, a summary, and a main sequence. List edits and text checks.',
 		expectedConcepts: [4, 6],
+		columns: [[4, 3], [0, 1], [2]],
 		workspace: todoManager
 	},
 	{
@@ -661,6 +676,12 @@ export const programs: ProgramSource[] = [
 		description:
 			'Three items with the same sell and restock logic written out, plus a report and a main sequence.',
 		expectedConcepts: [3, 6],
+		columns: [
+			[7, 6],
+			[0, 1],
+			[2, 3],
+			[4, 5]
+		],
 		workspace: inventory
 	},
 	{
@@ -669,6 +690,7 @@ export const programs: ProgramSource[] = [
 		description:
 			'Eight near-identical winning-line tests in one procedure; a repetitive body that should be compressed.',
 		expectedConcepts: [2, 4],
+		columns: [[2, 1], [0]],
 		workspace: ticTacToe
 	},
 	{
@@ -678,6 +700,7 @@ export const programs: ProgramSource[] = [
 			'FizzBuzz, countdown and the temperature check in one workspace: at least three concepts.',
 		expectedConcepts: [3, 4],
 		composedOf: 3,
+		columns: [[0], [1], [2]],
 		workspace: compose(fizzbuzz, countdown, temperature)
 	},
 	{
@@ -687,6 +710,7 @@ export const programs: ProgramSource[] = [
 			'Greeting, sum of a list, larger of two, grade report and a repeated value together: at least five concepts.',
 		expectedConcepts: [5, 7],
 		composedOf: 5,
+		columns: [[0, 1], [2], [3, 4], [5], [6, 7]],
 		workspace: compose(greeting, sumList, largest, gradeReport, repeatedValue)
 	}
 ];

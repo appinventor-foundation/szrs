@@ -5,7 +5,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { allBlocks } from '@szrs/llm-proxy/zoom/saved-blocks.js';
-import { corpus, findProgram, tierOf } from '../../baseline/corpus/index.js';
+import {
+	corpus,
+	findProgram,
+	studyCorpus,
+	tierOf,
+	type CorpusProgram
+} from '../../baseline/corpus/index.js';
 import { loadsInBlockly } from '../../baseline/headless.js';
 import { prepareProgram, programHash } from '../../baseline/prepare.js';
 
@@ -70,6 +76,92 @@ describe('corpus', () => {
 		expect(programHash(findProgram('fizzbuzz'))).toBe(programHash(findProgram('fizzbuzz')));
 		expect(programHash(findProgram('fizzbuzz'))).not.toBe(programHash(findProgram('countdown')));
 	});
+});
+
+describe('study corpus', () => {
+	type Block = {
+		type: string;
+		fields?: Record<string, unknown>;
+		extraState?: { name?: string; params?: unknown[] };
+	};
+	const blocksOf = (program: CorpusProgram): Block[] =>
+		allBlocks(program.workspace as never) as unknown as Block[];
+
+	it('has twenty fresh programs with ids unused by the baseline corpus', () => {
+		const ids = studyCorpus.map((program) => program.id);
+		expect(new Set(ids).size).toBe(20);
+		const baseline = new Set(corpus.map((program) => program.id));
+		expect(ids.filter((id) => baseline.has(id))).toEqual([]);
+		expect(findProgram('grid-robot').provenance).toContain('human study');
+	});
+
+	it('has the tiers the protocol plans (6 S, 7 M, 5 L, 2 XL), XL at most 400 blocks', () => {
+		const count = (tier: string) => studyCorpus.filter((program) => program.tier === tier).length;
+		expect([count('S'), count('M'), count('L'), count('XL')]).toEqual([6, 7, 5, 2]);
+		for (const program of studyCorpus) {
+			expect(program.tier).toBe(tierOf(program.blocks));
+			expect(program.blocks).toBeLessThanOrEqual(400);
+			const [min, max] = program.expectedConcepts;
+			expect(min).toBeGreaterThanOrEqual(1);
+			expect(max).toBeGreaterThanOrEqual(min);
+		}
+	});
+
+	it('uses only block types the baseline corpus already uses', () => {
+		const known = new Set(corpus.flatMap((program) => blocksOf(program).map((b) => b.type)));
+		for (const program of studyCorpus) {
+			const unknown = blocksOf(program).filter((block) => !known.has(block.type));
+			expect(unknown.map((block) => `${program.id}: ${block.type}`)).toEqual([]);
+		}
+	});
+
+	it('declares every variable it uses and calls only procedures it defines, with their parameters', () => {
+		for (const program of studyCorpus) {
+			const declared = new Set(program.workspace.variables.map((variable) => variable.id));
+			const blocks = blocksOf(program);
+			for (const block of blocks) {
+				const variable = block.fields?.VAR as { id?: string } | undefined;
+				if (variable?.id) expect(declared, `${program.id}: ${variable.id}`).toContain(variable.id);
+			}
+			const defined = new Map(
+				blocks
+					.filter((block) => block.type.startsWith('procedures_def'))
+					.map((block) => [
+						block.fields?.NAME as string,
+						(block.extraState?.params as { name: string; id: string }[]).map((param) => {
+							expect(declared, `${program.id}: ${param.id}`).toContain(param.id);
+							return param.name;
+						})
+					])
+			);
+			for (const call of blocks.filter((block) => block.type.startsWith('procedures_call'))) {
+				const name = call.extraState?.name as string;
+				expect(defined.has(name), `${program.id}: call to ${name}`).toBe(true);
+				expect(call.extraState?.params, `${program.id}: ${name}`).toEqual(defined.get(name));
+			}
+		}
+	});
+
+	it('arranges every program of the study (seen and fresh) of more than one stack in columns naming each stack once', () => {
+		for (const program of [...corpus, ...studyCorpus]) {
+			if (program.topLevelStacks === 1) {
+				expect(program.columns, program.id).toBeUndefined();
+				continue;
+			}
+			const named = (program.columns ?? []).flat().sort((a, b) => a - b);
+			expect(named, program.id).toEqual([...Array(program.topLevelStacks).keys()]);
+		}
+	});
+
+	it.each(studyCorpus.map((program) => [program.id, program] as const))(
+		'%s loads in a headless Blockly workspace and keeps its block count',
+		(_id, program) => {
+			const loaded = loadsInBlockly({ blockDefs: [], workspaceJson: program.workspace as never });
+			expect(loaded.error).toBeUndefined();
+			expect(loaded.ok).toBe(true);
+			expect(loaded.blocks).toBe(program.blocks);
+		}
+	);
 });
 
 describe('prepareProgram', () => {

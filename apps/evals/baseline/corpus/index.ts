@@ -5,6 +5,7 @@
 import { allBlocks } from '@szrs/llm-proxy/zoom/saved-blocks.js';
 import { programs, type ProgramSource } from './programs.js';
 import { robot, robotBlockDefs } from './robot.js';
+import { studyPrograms } from './study.js';
 
 /** Size tiers by block count (plan section 9.2). The plan's "about" ranges leave gaps; these close them. */
 export type Tier = 'S' | 'M' | 'L' | 'XL';
@@ -55,14 +56,24 @@ export const corpus: CorpusProgram[] = [
 			description:
 				'Three event handlers in a block set with its own types, categories and colours; no core block.',
 			expectedConcepts: [3, 3],
+			columns: [[0], [1], [2]],
 			workspace: robot
 		},
 		{ blockDefs: robotBlockDefs, slice: 'custom-block-set' }
 	)
 ];
 
+/**
+ * The human study's fresh programs (planning_documents/human_study_v1.md, section 4.1): twenty
+ * programs never zoomed before the study, kept apart from `corpus` so the baseline stays as it ran.
+ * The study's 40 programs are `corpus` and these together.
+ */
+export const studyCorpus: CorpusProgram[] = studyPrograms.map((source) =>
+	describe(source, { provenance: 'hand-written for the human study, 2026-12' })
+);
+
 export function findProgram(id: string): CorpusProgram {
-	const found = corpus.find((program) => program.id === id);
+	const found = [...corpus, ...studyCorpus].find((program) => program.id === id);
 	if (!found) throw new Error(`Unknown corpus program "${id}"`);
 	return found;
 }
