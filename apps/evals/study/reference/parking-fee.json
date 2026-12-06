@@ -1,0 +1,139 @@
+{
+	"plan": {
+		"purpose": "Work out a parking fee from the hours parked, with cheaper short stays and a cap, and print the fee for a list of stays.",
+		"concepts": [
+			{
+				"id": "c1",
+				"name": "Parking fee rules",
+				"stacks": ["b1"],
+				"operations": ["s1", "s2", "s3"]
+			},
+			{
+				"id": "c2",
+				"name": "Fees for a list of stays",
+				"stacks": ["b30"],
+				"operations": ["s4", "s5", "s6"]
+			}
+		],
+		"covers": {
+			"s1": ["b1", "b2"],
+			"s2": [
+				"b3",
+				"b18",
+				"b19",
+				"b20",
+				"b4",
+				"b5",
+				"b21",
+				"b22",
+				"b23",
+				"b6",
+				"b7",
+				"b8",
+				"b9",
+				"b10",
+				"b11",
+				"b12",
+				"b13",
+				"b14",
+				"b15",
+				"b16",
+				"b17"
+			],
+			"s3": ["b24", "b27", "b28", "b29", "b25", "b26"],
+			"s4": ["b30", "b31", "b32", "b33", "b34", "b35"],
+			"s5": ["b36", "b44"],
+			"s6": ["b37", "b38", "b39", "b40", "b41", "b42", "b43"]
+		}
+	},
+	"semantic": {
+		"blockDefs": [
+			{
+				"type": "zoom_parking_fee_fee_for_hours",
+				"message0": "fee for a stay of some hours %1",
+				"args0": [{ "type": "input_statement", "name": "DO" }],
+				"tooltip": "Works out the fee for a stay from the hours parked, and returns it."
+			},
+			{
+				"type": "zoom_parking_fee_charge_by_tier",
+				"message0": "free up to {b20.NUM} hour, {b9.NUM} an hour up to {b23.NUM|b16.NUM} hours, then {b12.NUM} plus {b17.NUM} for each hour after that",
+				"tooltip": "The fee depends on how long the stay was: short stays are free, then an hourly price, then a fixed amount plus a price for every extra hour.",
+				"previousStatement": null,
+				"nextStatement": null
+			},
+			{
+				"type": "zoom_parking_fee_cap_fee",
+				"message0": "never charge more than {b29.NUM|b26.NUM}",
+				"tooltip": "A fee above the cap is lowered to the cap.",
+				"previousStatement": null,
+				"nextStatement": null
+			},
+			{
+				"type": "zoom_parking_fee_list_stays",
+				"message0": "stays of {b32.NUM}, {b33.NUM}, {b34.NUM} and {b35.NUM} hours",
+				"tooltip": "The stays to price, in hours.",
+				"previousStatement": null,
+				"nextStatement": null
+			},
+			{
+				"type": "zoom_parking_fee_for_each_stay",
+				"message0": "for each stay %1",
+				"args0": [{ "type": "input_statement", "name": "DO" }],
+				"tooltip": "Goes through the stays one by one.",
+				"previousStatement": null,
+				"nextStatement": null
+			},
+			{
+				"type": "zoom_parking_fee_print_fee",
+				"message0": "print the hours of the stay and its fee",
+				"tooltip": "Prints one line with the hours parked and the fee for them.",
+				"previousStatement": null,
+				"nextStatement": null
+			}
+		],
+		"stacks": [
+			[
+				{
+					"type": "zoom_parking_fee_fee_for_hours",
+					"id": "s1",
+					"inputs": {
+						"DO": [
+							{ "type": "zoom_parking_fee_charge_by_tier", "id": "s2" },
+							{ "type": "zoom_parking_fee_cap_fee", "id": "s3" }
+						]
+					}
+				}
+			],
+			[
+				{ "type": "zoom_parking_fee_list_stays", "id": "s4" },
+				{
+					"type": "zoom_parking_fee_for_each_stay",
+					"id": "s5",
+					"inputs": { "DO": [{ "type": "zoom_parking_fee_print_fee", "id": "s6" }] }
+				}
+			]
+		]
+	},
+	"concept": {
+		"blockDefs": [
+			{
+				"type": "zoom_parking_fee_parking_fee_rules_concept",
+				"message0": "work out the parking fee by hours parked, capped at {b29.NUM|b26.NUM}",
+				"tooltip": "Free and hourly tiers by length of stay, with a maximum fee.",
+				"previousStatement": null,
+				"nextStatement": null
+			},
+			{
+				"type": "zoom_parking_fee_fees_for_stays_concept",
+				"message0": "print the fee for each stay in a list",
+				"tooltip": "Prices every stay in the list and prints the result.",
+				"previousStatement": null,
+				"nextStatement": null
+			}
+		],
+		"stacks": [
+			[{ "type": "zoom_parking_fee_parking_fee_rules_concept", "id": "c1" }],
+			[{ "type": "zoom_parking_fee_fees_for_stays_concept", "id": "c2" }]
+		]
+	}
+}

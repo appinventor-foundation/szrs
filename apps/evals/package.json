@@ -15,7 +15,8 @@
     "baseline:run": "tsx --env-file-if-exists=../llm-proxy/.env.local --env-file-if-exists=.env.local baseline/run-baseline.ts",
     "baseline:score": "tsx baseline/score.ts",
     "baseline:screenshots": "tsx screenshots/render.ts",
-    "report": "tsx report/cli.ts"
+    "report": "tsx report/cli.ts",
+    "study:controls": "tsx study/make-controls.ts"
   },
   "dependencies": {
     "@szrs/llm-proxy": "workspace:*",
