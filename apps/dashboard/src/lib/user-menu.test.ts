@@ -29,7 +29,8 @@ describe('avatarInitial', () => {
 
 describe('roleLabel', () => {
 	it('names the roles', () => {
-		expect(roleLabel(true)).toBe('Administrator');
-		expect(roleLabel(false)).toBe('Member');
+		expect(roleLabel({ isAdmin: true, isReviewer: false })).toBe('Administrator');
+		expect(roleLabel({ isAdmin: false, isReviewer: false })).toBe('Member');
+		expect(roleLabel({ isAdmin: false, isReviewer: true })).toBe('Reviewer');
 	});
 });

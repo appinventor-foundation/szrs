@@ -6,7 +6,8 @@ import { z } from 'zod';
 
 // Plain Zod, safe for the browser. server/db/schema/auth.test.ts checks the
 // record shape against the user table.
-export const ROLES = ['admin', 'user'] as const;
+// `reviewer` is a reviewer of the human study, who sees only the study.
+export const ROLES = ['admin', 'user', 'reviewer'] as const;
 
 export const roleSchema = z.enum(ROLES);
 export const userIdSchema = z.string().min(1);

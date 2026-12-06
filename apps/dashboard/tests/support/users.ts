@@ -15,7 +15,7 @@ export type TestUser = Credentials & { name: string };
 // own test.
 export async function createUser(
 	page: Page,
-	overrides: Partial<TestUser & { role: 'admin' | 'user' }> = {}
+	overrides: Partial<TestUser & { role: 'admin' | 'user' | 'reviewer' }> = {}
 ): Promise<TestUser> {
 	const n = ++counter;
 	const user = {

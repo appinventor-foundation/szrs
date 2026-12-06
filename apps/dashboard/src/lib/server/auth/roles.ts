@@ -12,3 +12,9 @@ export function hasRole(role: string | null | undefined, wanted: string): boolea
 export function isAdmin(user: { role?: string | null } | null | undefined): boolean {
 	return hasRole(user?.role, 'admin');
 }
+
+// A reviewer of the human study, who sees only the study. An admin who is also
+// a reviewer keeps an admin's access.
+export function isReviewer(user: { role?: string | null } | null | undefined): boolean {
+	return hasRole(user?.role, 'reviewer') && !isAdmin(user);
+}

@@ -8,7 +8,7 @@
 	import { resolve } from '$app/paths';
 	import { avatarInitial, roleLabel } from '#lib/user-menu.js';
 
-	type Props = { user: { name: string; email: string; isAdmin: boolean } };
+	type Props = { user: { name: string; email: string; isAdmin: boolean; isReviewer: boolean } };
 
 	const { user }: Props = $props();
 
@@ -21,7 +21,7 @@
 	let trigger: HTMLElement | undefined = $state();
 
 	const initial = $derived(avatarInitial(user.name, user.email));
-	const role = $derived(roleLabel(user.isAdmin));
+	const role = $derived(roleLabel(user));
 </script>
 
 <svelte:window

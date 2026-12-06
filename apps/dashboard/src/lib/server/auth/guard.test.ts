@@ -41,6 +41,43 @@ describe('decideAccess', () => {
 		expect(decideAccess('/(protected)/admin/users', { role: 'user,admin' })).toBe('allow');
 	});
 
+	describe('a reviewer', () => {
+		const reviewer = { role: 'reviewer' };
+
+		it.each(['/(protected)/study', '/(protected)/study/item/[position]'])(
+			'may open %s',
+			(routeId) => {
+				expect(decideAccess(routeId, reviewer)).toBe('allow');
+			}
+		);
+
+		it.each([
+			'/',
+			'/(protected)/demos',
+			'/(protected)/demos/[id]/run',
+			'/(protected)/evals/[...path]',
+			'/(protected)/api/szrs/v1/models',
+			'/(protected)/api/szrs/v1/zoom/stream',
+			'/(protected)/admin/users',
+			'/(protected)/studyish'
+		])('is sent to the study from %s', (routeId) => {
+			expect(decideAccess(routeId, reviewer)).toBe('study');
+		});
+
+		it.each([null, '/login', '/logout', '/healthz'])('can still use %s', (routeId) => {
+			expect(decideAccess(routeId, reviewer)).toBe('allow');
+		});
+
+		it('keeps an admin who is also a reviewer an admin', () => {
+			expect(decideAccess('/(protected)/admin/users', { role: 'admin,reviewer' })).toBe('allow');
+			expect(decideAccess('/(protected)/demos', { role: 'admin,reviewer' })).toBe('allow');
+		});
+
+		it('leaves the study to signed-in people only', () => {
+			expect(decideAccess('/(protected)/study', undefined)).toBe('login');
+		});
+	});
+
 	it('does not treat a lookalike route as protected', () => {
 		expect(decideAccess('/(protectedish)/x', undefined)).toBe('allow');
 	});

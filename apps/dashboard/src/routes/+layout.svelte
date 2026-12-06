@@ -23,7 +23,9 @@
 	<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
 		<nav class="flex items-center gap-6">
 			<a class="text-lg font-bold" href={resolve('/')}>SZRS</a>
-			{#if data.user}
+			{#if data.user?.isReviewer}
+				<a class="anchor" href={resolve('/(protected)/study')}>Study</a>
+			{:else if data.user}
 				<a class="anchor" href={resolve('/(protected)/demos')}>Demos</a>
 				{#if data.user.isAdmin}
 					<a class="anchor" href={resolve('/(protected)/admin/users')}>Users</a>

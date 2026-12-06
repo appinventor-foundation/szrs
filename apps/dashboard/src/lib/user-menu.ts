@@ -11,6 +11,7 @@ export function avatarInitial(name: string, email: string): string {
 	return source ? (Array.from(source)[0] ?? '?').toUpperCase() : '?';
 }
 
-export function roleLabel(isAdmin: boolean): string {
-	return isAdmin ? 'Administrator' : 'Member';
+export function roleLabel(user: { isAdmin: boolean; isReviewer: boolean }): string {
+	if (user.isAdmin) return 'Administrator';
+	return user.isReviewer ? 'Reviewer' : 'Member';
 }

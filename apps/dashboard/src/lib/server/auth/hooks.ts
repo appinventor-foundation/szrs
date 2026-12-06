@@ -29,7 +29,13 @@ export const guardHandle: Handle = async ({ event, resolve }) => {
 	if (decision === 'allow') return resolve(event);
 	if (decision === 'forbidden') error(403, 'You do not have access to this page');
 
-	if (event.request.method === 'GET' || event.request.method === 'HEAD') {
+	const isRead = event.request.method === 'GET' || event.request.method === 'HEAD';
+	if (decision === 'study') {
+		if (isRead) redirect(303, resolvePath('/(protected)/study'));
+		error(403, 'You do not have access to this page');
+	}
+
+	if (isRead) {
 		const target = `${event.url.pathname}${event.url.search}`;
 		redirect(303, `${resolvePath('/login')}?redirectTo=${encodeURIComponent(target)}`);
 	}

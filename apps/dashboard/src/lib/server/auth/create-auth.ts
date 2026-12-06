@@ -5,8 +5,19 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { betterAuth, type BetterAuthPlugin } from 'better-auth';
 import { admin } from 'better-auth/plugins';
+import { adminAc, defaultAc, userAc } from 'better-auth/plugins/admin/access';
 import type { Database } from '../db/create-database.js';
 import * as schema from '../db/schema/index.js';
+
+// The roles an admin can give. Listing them makes better-auth refuse any other
+// role name; without the list it would store any string unchecked. A reviewer
+// has no admin permissions, like a user, and the guard limits them to the
+// study (guard.ts).
+export const authRoles = {
+	admin: adminAc,
+	user: userAc,
+	reviewer: defaultAc.newRole({ user: [], session: [] })
+};
 
 export type AuthOptions = {
 	db: Database;
@@ -26,7 +37,7 @@ export function createAuth({ db, secret, baseURL, trailingPlugins = [] }: AuthOp
 		database: drizzleAdapter(db, { provider: 'pg', schema }),
 		// Closed registration: only an admin creates accounts.
 		emailAndPassword: { enabled: true, disableSignUp: true },
-		plugins: [admin(), ...trailingPlugins]
+		plugins: [admin({ roles: authRoles }), ...trailingPlugins]
 	});
 }
 
