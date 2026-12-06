@@ -8,7 +8,8 @@
  *
  *   pnpm baseline:screenshots [--results a.json[,b.json]] [--name label]
  *                             [--programs a,b] [--models a,b] [--prompts v0,v1]
- *                             [--colour] [--covers covers.json]
+ *                             [--pairs program/model,program/model]
+ *                             [--colour] [--covers covers.json] [--full-size]
  *
  * For each program it draws the Detail program, then for each model and prompt
  * the run's Semantic and Concept levels, through the plugin's own
@@ -22,6 +23,13 @@
  * Semantic blocks only with `covers`). `--covers` is a JSON file of hand-made covers,
  * `{ "program/model/prompt": { "s1": ["b3", "b4"] } }`, in canonical ids, added to that run's
  * plan: it shows what the plugin does with a plan a `v3` run would give, without a model call.
+ *
+ * `--pairs` draws exactly these program and model pairs (with each of `--prompts`) instead of every
+ * program with every model; `--programs` and `--models` are then ignored.
+ *
+ * `--full-size` draws every picture at Blockly's normal size instead of shrinking a large one to
+ * fit 1800 by 2600 pixels, so the text of a large program stays legible. A program with `columns`
+ * has its Detail stacks drawn in those columns instead of one.
  *
  * `--results` takes several files, comma separated, to put prompts from different
  * runs side by side (the first file wins when two hold the same run). Writes
@@ -49,7 +57,9 @@ import {
 	levelFile,
 	colouredLevels,
 	mergeResults,
+	parsePair,
 	runKey,
+	selectPairs,
 	selectRecords,
 	type CoversByRun,
 	type LevelName
@@ -104,11 +114,19 @@ const merged = mergeResults(
 		return { name: basename(file), ...parsed };
 	})
 );
-const programs = list('programs', DEFAULT_PROGRAMS);
-const models = list('models', DEFAULT_MODELS);
 const prompts = list('prompts', DEFAULT_PROMPTS);
-const records = selectRecords(merged.records, programs, models, prompts);
+const pairs = option('pairs') === undefined ? undefined : list('pairs', []).map(parsePair);
+const programs = pairs
+	? [...new Set(pairs.map((pair) => pair.program))]
+	: list('programs', DEFAULT_PROGRAMS);
+const models = pairs
+	? [...new Set(pairs.map((pair) => pair.model))]
+	: list('models', DEFAULT_MODELS);
+const records = pairs
+	? selectPairs(merged.records, pairs, prompts)
+	: selectRecords(merged.records, programs, models, prompts);
 const colour = process.argv.includes('--colour') || option('covers') !== undefined;
+const fullSize = process.argv.includes('--full-size');
 const covers: CoversByRun = option('covers')
 	? (JSON.parse(readFileSync(resolve(option('covers')!), 'utf8')) as CoversByRun)
 	: {};
@@ -156,7 +174,7 @@ try {
 		const { workspaceJson } = prepareProgram(program);
 		prepared.set(id, { detail: workspaceJson, blockDefs: program.blockDefs });
 		const drawn = await draw(
-			{ detail: workspaceJson, blockDefs: program.blockDefs },
+			{ detail: workspaceJson, blockDefs: program.blockDefs, columns: program.columns, fullSize },
 			detailFile(id)
 		);
 		console.log(`${id}: Detail, ${drawn.blocks} blocks${drawn.error ? ` — ${drawn.error}` : ''}`);
@@ -198,7 +216,8 @@ try {
 					detail,
 					blockDefs,
 					level: shown?.[level].level ?? record.result[level],
-					anchors: shown?.[level].anchors
+					anchors: shown?.[level].anchors,
+					fullSize
 				},
 				levelFile(record.program.id, record.model.id, record.prompt.id, level)
 			);
@@ -222,6 +241,7 @@ try {
 			screenshots: folder,
 			prompts,
 			colour,
+			fullSize,
 			models: Object.fromEntries(models.map((id) => [id, merged.models[id]])),
 			programs: programEntries,
 			items

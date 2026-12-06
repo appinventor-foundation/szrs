@@ -45,12 +45,49 @@ function overlapsIn(workspace: Blockly.WorkspaceSvg): number {
 	return count;
 }
 
-/** Sizes the container to the blocks (shrinking them if they would be huge) and puts them in the corner. */
-function fit(workspace: Blockly.WorkspaceSvg, container: HTMLElement): void {
+const COLUMN_GAP = 60;
+const STACK_GAP = 40;
+
+/**
+ * Places the top-level stacks in columns, as a programmer might arrange them: each column's stacks
+ * top to bottom, each column to the right of the widest stack before it. Uses the rendered sizes,
+ * so nothing overlaps. `columns` must name every top-level stack exactly once.
+ */
+function arrangeColumns(workspace: Blockly.WorkspaceSvg, columns: number[][]): void {
+	// Creation order, which is the order of the saved program's stacks.
+	const top = workspace.getTopBlocks(false);
+	const named = columns.flat();
+	const valid =
+		named.length === top.length &&
+		new Set(named).size === named.length &&
+		named.every((index) => Number.isInteger(index) && index >= 0 && index < top.length);
+	if (!valid) throw new Error(`columns must name each of the ${top.length} stacks once`);
+	let x = 0;
+	for (const column of columns) {
+		let y = 0;
+		let width = 0;
+		for (const index of column) {
+			const block = top[index];
+			const box = block.getBoundingRectangle();
+			block.moveBy(x - box.left, y - box.top);
+			y += box.bottom - box.top + STACK_GAP;
+			width = Math.max(width, box.right - box.left);
+		}
+		x += width + COLUMN_GAP;
+	}
+}
+
+/**
+ * Sizes the container to the blocks and puts them in the corner. A large picture is shrunk to fit
+ * 1800 by 2600 pixels, unless `fullSize` asks for Blockly's normal size.
+ */
+function fit(workspace: Blockly.WorkspaceSvg, container: HTMLElement, fullSize = false): void {
 	const box = workspace.getBlocksBoundingBox();
 	const width = Math.max(box.right - box.left, 1);
 	const height = Math.max(box.bottom - box.top, 1);
-	const scale = Math.min(1, (MAX_WIDTH - 2 * PADDING) / width, (MAX_HEIGHT - 2 * PADDING) / height);
+	const scale = fullSize
+		? 1
+		: Math.min(1, (MAX_WIDTH - 2 * PADDING) / width, (MAX_HEIGHT - 2 * PADDING) / height);
 	container.style.width = `${Math.max(Math.ceil(width * scale) + 2 * PADDING, 240)}px`;
 	container.style.height = `${Math.max(Math.ceil(height * scale) + 2 * PADDING, 90)}px`;
 	Blockly.svgResize(workspace);
@@ -95,8 +132,14 @@ function colours(workspace: Blockly.Workspace): string[] {
 			}
 		} else {
 			Blockly.serialization.workspaces.load(job.detail, workspace);
-			// Canonical Detail has no positions, so lay the stacks out as the user's own would be.
-			workspace.cleanUp();
+			// Canonical Detail has no positions, so lay the stacks out as the user's own would be:
+			// in the program's columns when it has them, else in one column.
+			if (job.columns) {
+				Blockly.renderManagement.triggerQueuedRenders(workspace);
+				arrangeColumns(workspace, job.columns);
+			} else {
+				workspace.cleanUp();
+			}
 		}
 	} catch (error) {
 		loader.unregister();
@@ -106,7 +149,7 @@ function colours(workspace: Blockly.Workspace): string[] {
 	}
 
 	Blockly.renderManagement.triggerQueuedRenders(workspace);
-	fit(workspace, container);
+	fit(workspace, container, job.fullSize);
 	return {
 		blocks: workspace.getAllBlocks(false).length,
 		topBlocks: workspace.getTopBlocks(false).length,

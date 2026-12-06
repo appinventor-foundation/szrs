@@ -16,6 +16,10 @@ export interface Job {
 	level?: ZoomLevel;
 	/** For a level: the Detail block each zoom block stands for; the plugin colours the zoom blocks by them. */
 	anchors?: ZoomAnchors;
+	/** For the Detail program: its stacks in columns (the program's `columns`); without it, one column. */
+	columns?: number[][];
+	/** Draw at Blockly's normal size instead of shrinking a large picture to fit 1800 by 2600 pixels. */
+	fullSize?: boolean;
 }
 
 export interface Drawn {

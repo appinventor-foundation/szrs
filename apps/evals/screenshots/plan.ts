@@ -70,6 +70,43 @@ export function selectRecords(
 	return selected;
 }
 
+/** A `program/model` pair, as `--pairs` takes it. */
+export function parsePair(text: string): { program: string; model: string } {
+	const [program, model, ...rest] = text.split('/').map((part) => part.trim());
+	if (!program || !model || rest.length > 0) {
+		throw new Error(`"${text}" is not a program/model pair`);
+	}
+	return { program, model };
+}
+
+/**
+ * The stored runs for exactly these program and model pairs, with each prompt asked for, in the
+ * order given (pair, then prompt): for drawing chosen items, such as the human study's, instead of
+ * every program with every model. A pair with no stored run is an error, as in `selectRecords`.
+ */
+export function selectPairs(
+	records: EvalRecord[],
+	pairs: { program: string; model: string }[],
+	prompts: string[]
+): EvalRecord[] {
+	const missing = pairs.flatMap(({ program, model }) =>
+		prompts
+			.filter(
+				(prompt) =>
+					!records.some(
+						(record) =>
+							record.program.id === program &&
+							record.model.id === model &&
+							record.prompt.id === prompt &&
+							record.sample === 1
+					)
+			)
+			.map((prompt) => `${program} / ${model} / ${prompt}`)
+	);
+	if (missing.length > 0) throw new Error(`no stored run for: ${missing.join('; ')}`);
+	return pairs.flatMap(({ program, model }) => selectRecords(records, [program], [model], prompts));
+}
+
 /** What the script needs from one results file. */
 export interface ResultsFile {
 	/** The file's name, for the manifest. */

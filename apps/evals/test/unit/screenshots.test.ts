@@ -13,6 +13,8 @@ import {
 	detailFile,
 	levelFile,
 	mergeResults,
+	parsePair,
+	selectPairs,
 	selectRecords
 } from '../../screenshots/plan.js';
 
@@ -51,6 +53,26 @@ describe('selectRecords', () => {
 		expect(() => selectRecords(stored, ['a', 'zzz'], ['m1', 'm2'], ['v0'])).toThrow(
 			'a / m2 / v0; zzz / m1 / v0; zzz / m2 / v0'
 		);
+	});
+});
+
+describe('selectPairs', () => {
+	const stored = [record('a', 'm1', 'v3'), record('b', 'm2', 'v3'), record('a', 'm2', 'v3')];
+
+	it('returns exactly the pairs asked for, in their order', () => {
+		const picked = selectPairs(stored, [parsePair('b/m2'), parsePair('a/m1')], ['v3']);
+		expect(picked.map((r) => `${r.program.id}/${r.model.id}`)).toEqual(['b/m2', 'a/m1']);
+	});
+
+	it('names every pair with no stored run', () => {
+		expect(() =>
+			selectPairs(stored, [parsePair('b/m1'), parsePair('a/m1'), parsePair('c/m3')], ['v3'])
+		).toThrow('b / m1 / v3; c / m3 / v3');
+	});
+
+	it('rejects text that is not a program/model pair', () => {
+		expect(() => parsePair('fizzbuzz')).toThrow('not a program/model pair');
+		expect(() => parsePair('a/b/c')).toThrow('not a program/model pair');
 	});
 });
 
