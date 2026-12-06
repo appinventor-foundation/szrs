@@ -77,3 +77,64 @@ export type StudyItem = z.infer<typeof studyItemSchema>;
 export type StudyParticipant = z.infer<typeof studyParticipantSchema>;
 export type StudyAssignment = z.infer<typeof studyAssignmentSchema>;
 export type StudyReview = z.infer<typeof studyReviewSchema>;
+
+// ---- The study manifest (made by `pnpm study:assign` in apps/evals) ----
+
+export const STUDY_ID_PATTERN = /^[a-z0-9][a-z0-9-]{2,63}$/;
+export const SLOT_PATTERN = /^R\d{2,3}$/;
+export const MANIFEST_MAX_BYTES = 2_000_000;
+
+export const studyIdSchema = z
+	.string()
+	.regex(STUDY_ID_PATTERN, 'A study id is 3 to 64 lowercase letters, digits and hyphens');
+export const slotSchema = z.string().regex(SLOT_PATTERN, 'A slot is R followed by 2 or 3 digits');
+
+// A picture inside EVALS_DIR: a relative path to a PNG, with no way out of the folder.
+const picturePathSchema = z
+	.string()
+	.min(5)
+	.max(300)
+	.refine(
+		(path) =>
+			path.endsWith('.png') &&
+			!path.startsWith('/') &&
+			path.split('/').every((part) => part !== '' && !part.startsWith('.') && !/[\\\0]/.test(part)),
+		'A picture is a relative path to a .png file inside the results folder'
+	);
+
+export const manifestItemSchema = z.object({
+	// The manifest's own name for the item, used by its lists (for example "fizzbuzz/claude-haiku-5.5").
+	key: z.string().min(1).max(200),
+	kind: z.enum(STUDY_ITEM_KINDS),
+	programId: z.string().min(1).max(100),
+	tier: z.enum(STUDY_TIERS),
+	seen: z.boolean(),
+	modelId: z.string().min(1).max(100),
+	pictures: z.object({
+		detail: picturePathSchema,
+		semantic: picturePathSchema,
+		concept: picturePathSchema
+	})
+});
+
+export const manifestSchema = z.object({
+	studyId: studyIdSchema,
+	items: z.array(manifestItemSchema).min(1).max(500),
+	lists: z
+		.array(z.object({ slot: slotSchema, items: z.array(z.string().min(1)).min(1).max(100) }))
+		.min(1)
+		.max(100)
+});
+
+export type Manifest = z.infer<typeof manifestSchema>;
+export type ManifestItem = z.infer<typeof manifestItemSchema>;
+
+// The admin's slot mapping form: an empty account unmaps the slot.
+export const mapSlotFormSchema = z.object({
+	studyId: studyIdSchema,
+	slot: slotSchema,
+	userId: z
+		.string()
+		.trim()
+		.transform((value) => (value === '' ? null : value))
+});

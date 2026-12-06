@@ -79,6 +79,14 @@ Imports use the `#lib/...` alias **with a `.js` extension** (`#lib/server/errors
 - **Pages get `demoView(demo)`**, which drops `starterWorkspace`; only the runner needs it.
 - **e2e:** `tests/support/fake-proxy.ts` (started by `playwright.config.ts` as a second `webServer`) stands in for the proxy, so no test calls a model. A real zoom is the smoke check (`scripts/smoke-zoom.ts`, `pnpm smoke:zoom`): it seeds `dashboard_test` with small programs, drives the real runner on real models, screenshots every level and writes its results to `apps/evals/results/`. It is not part of `pnpm test`, and it never touches the dev database. `addBlock` in `tests/demo-run.e2e.ts` drags a block out of the toolbox.
 
+## Study (human study rating page)
+
+Built step by step from `planning_documents/rating_page_v1.md` (the protocol is `human_study_v1.md`). Reviewers are accounts with the `reviewer` role, limited to `/study` by the guard (see Authentication).
+
+- **Tables** (`server/db/schema/study.ts`, every one keyed by `study_id`): `study_items` (a program and one stored zoom: kind, tier, seen, model, three picture paths relative to `EVALS_DIR`), `study_participants` (a reviewer slot such as `R01` and the account mapped to it, nullable until mapped), `study_assignments` (a slot's list; the warm-up is position 0) and `study_reviews` (one answer per slot and item, with a foreign key to its assignment, so only listed items can be answered and an answered item stays listed). The model, kind and picture paths are for admins: no reviewer page may show them, and picture file names contain the model.
+- **Import** (`/admin/study`, `services/study-admin.ts`): an admin uploads the manifest that `pnpm study:assign` in apps/evals makes; `schemas/study.ts` checks its shape and `manifestProblems` its rules (unique keys and zooms, known and unrepeated list items, the warm-up first, no unlisted item), and every picture must exist under `EVALS_DIR` (`EvalsFiles.exists`). A study can be imported again, keeping each remaining slot's account, until it has answers. Slots are mapped to active reviewer accounts only, one slot per reviewer, and never once the slot has answers.
+- **e2e:** `tests/support/study.ts` builds a small manifest whose pictures are in `tests/support/evals-fixture/study/`, named like the real ones (model included).
+
 ## Users UI
 
 `/admin/users` follows the demos design: a table (name link, email, role and status badges) with a **New user** button to `/admin/users/new`; `/admin/users/[id]` is the management page (role, password, ban, sessions, delete) with breadcrumbs. Creating a user redirects to their page; deleting one returns to the list with `?deleted=1` and a status message.

@@ -68,4 +68,22 @@ describe('createEvalsFiles', () => {
 			NotFoundError
 		);
 	});
+
+	it('says whether a file exists by the same rules, without reading it', async () => {
+		symlinkSync(join(outer, 'secret.html'), join(root, 'link.html'));
+		const files = createEvalsFiles(root);
+
+		expect(await files.exists('shots/a.png')).toBe(true);
+		expect(await files.exists('report.html')).toBe(true);
+		for (const path of [
+			'shots/missing.png',
+			'shots',
+			'data.json',
+			'.hidden.html',
+			'../secret.html',
+			'link.html'
+		]) {
+			expect(await files.exists(path), path).toBe(false);
+		}
+	});
 });

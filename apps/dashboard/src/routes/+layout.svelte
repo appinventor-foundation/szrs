@@ -29,6 +29,7 @@
 				<a class="anchor" href={resolve('/(protected)/demos')}>Demos</a>
 				{#if data.user.isAdmin}
 					<a class="anchor" href={resolve('/(protected)/admin/users')}>Users</a>
+					<a class="anchor" href={resolve('/(protected)/admin/study')}>Study</a>
 				{/if}
 			{/if}
 		</nav>
