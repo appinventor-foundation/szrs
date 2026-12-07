@@ -9,6 +9,7 @@ import { getDatabase } from '#lib/server/db/client.js';
 import { createDemoRepository } from '#lib/server/repositories/demos.js';
 import { createSessionRepository } from '#lib/server/repositories/sessions.js';
 import { createStudyAdminRepository } from '#lib/server/repositories/study.js';
+import { createStudyReviewRepository } from '#lib/server/repositories/study-review.js';
 import { createUserRepository } from '#lib/server/repositories/users.js';
 import { createWorkspaceRepository } from '#lib/server/repositories/workspaces.js';
 import { createAuthService, type AuthService } from '#lib/server/services/auth.js';
@@ -18,6 +19,10 @@ import {
 	createStudyAdminService,
 	type StudyAdminService
 } from '#lib/server/services/study-admin.js';
+import {
+	createStudyReviewService,
+	type StudyReviewService
+} from '#lib/server/services/study-review.js';
 import { createUserService, type UserService } from '#lib/server/services/users.js';
 import { createZoomProxy, type ZoomProxy } from '#lib/server/services/zoom-proxy.js';
 import { createWorkspaceService, type WorkspaceService } from '#lib/server/services/workspaces.js';
@@ -30,6 +35,7 @@ let workspaceService: WorkspaceService | undefined;
 let zoomProxy: ZoomProxy | undefined;
 let evalsFiles: EvalsFiles | undefined;
 let studyAdminService: StudyAdminService | undefined;
+let studyReviewService: StudyReviewService | undefined;
 
 export function getDemoService(): DemoService {
 	demoService ??= createDemoService(createDemoRepository(getDatabase()));
@@ -61,6 +67,11 @@ export function getStudyAdminService(): StudyAdminService {
 		getEvalsFiles().exists(path)
 	);
 	return studyAdminService;
+}
+
+export function getStudyReviewService(): StudyReviewService {
+	studyReviewService ??= createStudyReviewService(createStudyReviewRepository(getDatabase()));
+	return studyReviewService;
 }
 
 export function getAuthService(): AuthService {

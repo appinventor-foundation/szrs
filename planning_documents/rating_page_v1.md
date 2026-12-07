@@ -63,6 +63,8 @@ All forms post to actions and work without JavaScript, as the rest of the dashbo
 - **Closing page:** "Thank you", the optional comment on the study, and nothing else to do.
 - An item another reviewer took over (reassignment) disappears from the old list; a reviewer opening its old position is sent to `/study`.
 
+**As built (step 4, 2026-12-07).** As above, with these details: `/study` itself shows the consent, experience and closing steps and redirects to the item page when an item is next; the instructions are open on the practice item and on `/study/instructions`; only the next unanswered item opens (answered and later positions go back to `/study`), which also keeps the list's order; an unknown or unassigned item's picture is a 404, never a 403, so it reveals nothing. Looked at in a real browser with the controls' pictures (warm-up page, level switch, fit to width, missing-answer errors, admin page).
+
 ## 6. The admin's page (`/(protected)/admin/study`)
 
 - **Import** the manifest (section 4).

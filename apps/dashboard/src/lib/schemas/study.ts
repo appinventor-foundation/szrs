@@ -138,3 +138,58 @@ export const mapSlotFormSchema = z.object({
 		.trim()
 		.transform((value) => (value === '' ? null : value))
 });
+
+// ---- The reviewer's forms (protocol 5.2 and 5.5) ----
+
+export const COMMENT_MAX = 4000;
+export const PICTURE_LEVELS = ['detail', 'semantic', 'concept'] as const;
+
+// How the experience answers read on the page.
+export const EXPERIENCE_LABELS: Record<(typeof STUDY_EXPERIENCE)[number], string> = {
+	'under-1-year': 'Less than a year',
+	'1-to-3-years': '1 to 3 years',
+	'over-3-years': 'More than 3 years'
+};
+
+export const CONCEPT_COUNT_LABELS: Record<(typeof CONCEPT_COUNT_ANSWERS)[number], string> = {
+	'too-few': 'Too few groups',
+	'about-right': 'About the right number of groups',
+	'too-many': 'Too many groups'
+};
+
+// A text box the reviewer may leave blank: blank is stored as null.
+const optionalComment = z
+	.string()
+	.trim()
+	.max(COMMENT_MAX, 'Please keep it under 4000 characters')
+	.transform((value) => (value === '' ? null : value))
+	.optional()
+	.transform((value) => value ?? null);
+
+// A 1 to 5 rating as a form posts it; a missing one is the error to show.
+const ratingAnswer = z
+	.enum(['1', '2', '3', '4', '5'], { error: 'Choose an answer' })
+	.transform(Number);
+
+export const experienceFormSchema = z.object({
+	experience: z
+		.union([z.enum(STUDY_EXPERIENCE), z.literal('')])
+		.optional()
+		.transform((value) => (value ? value : null))
+});
+
+export const finishFormSchema = z.object({ comment: optionalComment });
+
+export const reviewFormSchema = z.object({
+	semanticFaithful: ratingAnswer,
+	semanticComplete: ratingAnswer,
+	conceptFaithful: ratingAnswer,
+	conceptComplete: ratingAnswer,
+	conceptCount: z.enum(CONCEPT_COUNT_ANSWERS, { error: 'Choose an answer' }),
+	groupingComment: optionalComment,
+	useful: ratingAnswer,
+	comment: optionalComment
+});
+
+export const pictureLevelSchema = z.enum(PICTURE_LEVELS);
+export const positionSchema = z.coerce.number().int().min(0).max(1000);
