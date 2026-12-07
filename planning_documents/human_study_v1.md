@@ -91,14 +91,14 @@ Each reviewer gets a **fixed list** of items, made before the study and sized by
 
 ### 5.2 The session
 
-| Step         | Time (estimate) | Content                                                                                                                                                 |
-| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Consent      | 30 s            | Section 10. First visit only.                                                                                                                           |
-| Experience   | 10 s            | One optional question: "How long have you used block languages? Less than a year / 1 to 3 years / more than 3 years." First visit only.                 |
-| Instructions | 2 min           | Section 5.3. Shown on the first visit, and available from every page afterwards.                                                                        |
-| Warm-up      | 3 min           | One S item with the questions, not scored, the same for every reviewer, so the scale and the page are familiar before scoring starts. First visit only. |
-| Items        | the rest        | The reviewer list (section 5.1), with progress shown ("item 4 of 9").                                                                                   |
-| Close        | 1 min           | Optional comment on the study itself, after the last item.                                                                                              |
+| Step         | Time (estimate) | Content                                                                                                                                                                                                                                                                        |
+| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Consent      | 30 s            | Section 10. First visit only.                                                                                                                                                                                                                                                  |
+| Experience   | 10 s            | One optional question: "How long have you used block languages? Less than a year / 1 to 3 years / more than 3 years." First visit only.                                                                                                                                        |
+| Instructions | 2 min           | Section 5.3. Shown on the first visit, and available from every page afterwards.                                                                                                                                                                                               |
+| Warm-up      | 3 min           | One S item with the questions, not scored, the same for every reviewer, so the scale and the page are familiar before scoring starts. First visit only. It is `bus-fare`, a program written for it and none of the 40, so no reviewer sees a program twice (added 2026-12-07). |
+| Items        | the rest        | The reviewer list (section 5.1), with progress shown ("item 4 of 9").                                                                                                                                                                                                          |
+| Close        | 1 min           | Optional comment on the study itself, after the last item.                                                                                                                                                                                                                     |
 
 Time per item is recorded, so the pilot can correct the estimates in section 4.1.
 

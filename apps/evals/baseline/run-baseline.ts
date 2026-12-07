@@ -20,6 +20,8 @@
  *                      conditions: the LiteLLM model it is sent as, a provider pin, reasoning
  *   --prompts v0,v1    prompt ids (default: every registered prompt)
  *   --samples k        runs per program, prompt and model (default 1)
+ *   --corpus name      which programs: baseline (the frozen 20, default), fresh (the human
+ *                      study's 20 new programs) or study (its 40 and the warm-up)
  *   --only id,id       only these corpus programs
  *   --tiers S,M        only programs of these size tiers
  *   --concurrency n    calls in flight at once (default 2)
@@ -41,7 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { promptFingerprint } from '@szrs/llm-proxy/zoom/cache-key.js';
 import { getZoomPrompt, zoomPromptIds } from '@szrs/llm-proxy/zoom/prompts/index.js';
 import { buildZoomMessages } from '@szrs/llm-proxy/zoom/zoom.js';
-import { corpus, type Tier } from './corpus/index.js';
+import { corpusNamed, type Tier } from './corpus/index.js';
 import { DEFAULT_CALL_TIMEOUT_MS, litellmComplete } from './litellm-complete.js';
 import { fetchModels, fetchRouteNames, identityFromModelString, isServed } from './models.js';
 import { findBenchmarkModel } from './model-registry.js';
@@ -87,6 +89,7 @@ const list = (value: string | undefined): string[] | undefined =>
 const modelIds = list(option('models')) ?? [];
 const promptIds = list(option('prompts')) ?? zoomPromptIds();
 const samples = Number(option('samples') ?? 1);
+const corpusName = option('corpus') ?? 'baseline';
 const only = list(option('only'));
 const tiers = list(option('tiers')) as Tier[] | undefined;
 const concurrency = Number(option('concurrency') ?? 2);
@@ -99,7 +102,7 @@ const outFile = resolve(here, '..', 'results', `${runId}.json`);
 
 function usage(message: string): never {
 	console.error(
-		`${message}\nUsage: pnpm baseline:run --models <id,...> [--prompts v0,v1] [--samples k] [--only id] [--tiers S,M] [--concurrency n] [--call-timeout s] [--run-id name] [--resume] [--dry-run]`
+		`${message}\nUsage: pnpm baseline:run --models <id,...> [--prompts v0,v1] [--samples k] [--corpus baseline|fresh|study] [--only id] [--tiers S,M] [--concurrency n] [--call-timeout s] [--run-id name] [--resume] [--dry-run]`
 	);
 	process.exit(2);
 }
@@ -111,6 +114,12 @@ async function main(): Promise<void> {
 	if (!(callTimeoutSeconds > 0)) usage('--call-timeout must be a positive number of seconds');
 	for (const id of promptIds) getZoomPrompt(id); // throws on an unknown id
 
+	let corpus;
+	try {
+		corpus = corpusNamed(corpusName);
+	} catch (error) {
+		usage(String(error instanceof Error ? error.message : error));
+	}
 	const programs = corpus.filter(
 		(program) =>
 			(only === undefined || only.includes(program.id)) &&
@@ -129,7 +138,7 @@ async function main(): Promise<void> {
 
 	if (flag('dry-run')) {
 		console.log(
-			`${wanted.length} zoom runs: ${programs.length} programs x ${promptIds.length} prompts x ${models.length} models x ${samples} sample(s).`
+			`${wanted.length} zoom runs (${corpusName} corpus): ${programs.length} programs x ${promptIds.length} prompts x ${models.length} models x ${samples} sample(s).`
 		);
 		console.log('Each run is up to 3 attempts; most need one.');
 		for (const promptId of promptIds) {

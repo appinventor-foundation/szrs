@@ -1459,3 +1459,31 @@ export const studyPrograms: ProgramSource[] = [
 		workspace: gridRobot
 	}
 ];
+
+// The warm-up of the human study (protocol 5.2): one small program, the same
+// for every reviewer, not scored. It is not one of the 40 items, so no reviewer
+// ever sees a program twice.
+const busFare = workspace(
+	[
+		chain([
+			set('age', num(70)),
+			ifs(
+				[
+					[cmp('LT', get('age'), num(12)), [set('fare', num(1))]],
+					[cmp('GTE', get('age'), num(65)), [set('fare', num(1.5))]]
+				],
+				[set('fare', num(3))]
+			),
+			print(join(str('Your fare is '), get('fare')))
+		])
+	],
+	variables('age', 'fare')
+);
+
+export const warmUpProgram: ProgramSource = {
+	id: 'bus-fare',
+	title: 'Bus fare',
+	description: "A fare chosen by age: child, senior or adult. The study's practice program.",
+	expectedConcepts: [1, 1],
+	workspace: busFare
+};

@@ -7,9 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { allBlocks } from '@szrs/llm-proxy/zoom/saved-blocks.js';
 import {
 	corpus,
+	corpusNamed,
 	findProgram,
 	studyCorpus,
 	tierOf,
+	warmUp,
 	type CorpusProgram
 } from '../../baseline/corpus/index.js';
 import { loadsInBlockly } from '../../baseline/headless.js';
@@ -162,6 +164,30 @@ describe('study corpus', () => {
 			expect(loaded.blocks).toBe(program.blocks);
 		}
 	);
+});
+
+describe('corpusNamed', () => {
+	it('names the baseline (the default), the fresh programs and the whole study', () => {
+		expect(corpusNamed('baseline')).toBe(corpus);
+		expect(corpusNamed('fresh')).toBe(studyCorpus);
+		expect(corpusNamed('study').map((program) => program.id)).toEqual([
+			...corpus.map((program) => program.id),
+			...studyCorpus.map((program) => program.id),
+			'bus-fare'
+		]);
+	});
+
+	it('has a small warm-up program that is none of the 40 and loads', () => {
+		expect(warmUp).toMatchObject({ id: 'bus-fare', tier: 'S', slice: 'warm-up' });
+		expect([...corpus, ...studyCorpus].some((program) => program.id === warmUp.id)).toBe(false);
+		const loaded = loadsInBlockly({ blockDefs: [], workspaceJson: warmUp.workspace as never });
+		expect(loaded.ok && loaded.blocks).toBe(warmUp.blocks);
+		expect(findProgram('bus-fare')).toBe(warmUp);
+	});
+
+	it('refuses an unknown name', () => {
+		expect(() => corpusNamed('all')).toThrow('Unknown corpus "all"');
+	});
 });
 
 describe('prepareProgram', () => {

@@ -16,6 +16,7 @@
     "baseline:score": "tsx baseline/score.ts",
     "baseline:screenshots": "tsx screenshots/render.ts",
     "report": "tsx report/cli.ts",
+    "study:assign": "tsx study/make-assignment.ts",
     "study:controls": "tsx study/make-controls.ts"
   },
   "dependencies": {
