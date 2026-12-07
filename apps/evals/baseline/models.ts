@@ -70,9 +70,22 @@ export async function fetchRouteNames(config: { baseUrl: string; key: string }):
 	);
 }
 
-/** Whether a route is named exactly, or a wildcard route ("openrouter/*") covers the model. */
+/**
+ * Whether a route is named exactly, or a wildcard route ("openrouter/*") covers the model.
+ * LiteLLM may list a wildcard route expanded, as the provider's models it knows of
+ * ("openrouter/deepseek/deepseek-v4-flash", ...), and that list need not hold the model asked
+ * for (seen 2026-12-07 with v1.101.0 and a new OpenRouter key: 21 models, none of the study's,
+ * all three of which answered). So a route under the model's provider prefix also counts:
+ * only the wildcard puts such routes there, since the shared config names its routes by alias
+ * ("deepseek-v4.1-flash").
+ */
 export function isServed(model: string, routes: string[]): boolean {
+	const slash = model.indexOf('/');
+	const prefix = slash > 0 ? model.slice(0, slash + 1) : undefined;
 	return routes.some(
-		(route) => route === model || (route.endsWith('/*') && model.startsWith(route.slice(0, -1)))
+		(route) =>
+			route === model ||
+			(route.endsWith('/*') && model.startsWith(route.slice(0, -1))) ||
+			(prefix !== undefined && route.startsWith(prefix))
 	);
 }

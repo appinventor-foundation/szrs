@@ -270,6 +270,16 @@ describe('isServed', () => {
 		expect(isServed('openrouter/z-ai/glm-5.3-flash', routes)).toBe(true);
 	});
 
+	it('accepts a model of a provider whose wildcard LiteLLM lists expanded', () => {
+		const expanded = ['deepseek-v4.1-flash', 'openrouter/deepseek/deepseek-v4-flash'];
+		expect(isServed('openrouter/deepseek/deepseek-v4.1-flash-1017', expanded)).toBe(true);
+		expect(isServed('openrouter/anthropic/claude-haiku-5.5', expanded)).toBe(true);
+		expect(isServed('anthropic/claude-haiku-5.5', expanded)).toBe(false);
+		expect(isServed('openrouter/deepseek/deepseek-v4.1-flash-1017', ['deepseek-v4.1-flash'])).toBe(
+			false
+		);
+	});
+
 	it('refuses a name no route covers, and a wildcard of another provider', () => {
 		expect(isServed('openrouter/z-ai/glm-5.3-flash', routes.slice(0, 3))).toBe(false);
 		expect(isServed('anthropic/claude-x', routes)).toBe(false);
