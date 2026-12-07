@@ -2,18 +2,41 @@
 // Released under the Apache License, Version 2.0
 // http://www.apache.org/licenses/LICENSE-2.0
 
-import { manifestSchema, type Manifest } from '#lib/schemas/study.js';
-import { RuleViolationError } from '#lib/server/errors.js';
+import {
+	INTERRUPTED_AFTER_SECONDS,
+	manifestSchema,
+	type Manifest,
+	type StudyItem
+} from '#lib/schemas/study.js';
+import { NotFoundError, RuleViolationError } from '#lib/server/errors.js';
 import type {
+	ExportRow,
+	ParticipantExport,
 	ReviewerAccount,
 	SlotView,
 	StudyAdminRepository,
 	StudySummary
 } from '#lib/server/repositories/study.js';
+import { planReassignment, slotProgress, type SlotProgress } from './study-progress.js';
 
 export interface StudyOverview {
 	summary: StudySummary;
-	slots: SlotView[];
+	slots: (SlotView & SlotProgress & { consented: boolean; finished: boolean })[];
+	items: StudyItem[];
+}
+
+// One answer as exported: the time spent and whether it was interrupted are
+// worked out here, so the analysis does not have to.
+export interface ExportedReview extends ExportRow {
+	seconds: number;
+	interrupted: boolean;
+}
+
+export interface StudyExport {
+	studyId: string;
+	exportedAt: Date;
+	reviews: ExportedReview[];
+	participants: ParticipantExport[];
 }
 
 export interface StudyAdminService {
@@ -22,6 +45,11 @@ export interface StudyAdminService {
 	importManifest(text: string): Promise<StudySummary>;
 	overview(): Promise<{ studies: StudyOverview[]; reviewers: ReviewerAccount[] }>;
 	mapSlot(studyId: string, slot: string, userId: string | null): Promise<void>;
+	// Moves the unanswered items of a list idle for a week to other reviewers
+	// (protocol 5.1). Returns how many moved and how many no one could take.
+	reassign(studyId: string, slot: string): Promise<{ moved: number; kept: number }>;
+	exportStudy(studyId: string): Promise<StudyExport>;
+	item(itemId: string): Promise<StudyItem>;
 }
 
 // How many problems to name in one message: enough to fix several at once.
@@ -90,7 +118,8 @@ export function manifestProblems(manifest: Manifest): string[] {
 
 export function createStudyAdminService(
 	repository: StudyAdminRepository,
-	pictureExists: (path: string) => Promise<boolean>
+	pictureExists: (path: string) => Promise<boolean>,
+	now: () => Date = () => new Date()
 ): StudyAdminService {
 	return {
 		async importManifest(text) {
@@ -125,10 +154,28 @@ export function createStudyAdminService(
 		async overview() {
 			const summaries = await repository.summaries();
 			const studies = await Promise.all(
-				summaries.map(async (summary) => ({
-					summary,
-					slots: await repository.slots(summary.studyId)
-				}))
+				summaries.map(async (summary) => {
+					const [slots, states, rows, items] = await Promise.all([
+						repository.slots(summary.studyId),
+						repository.slotStates(summary.studyId),
+						repository.listRows(summary.studyId),
+						repository.items(summary.studyId)
+					]);
+					const at = now();
+					return {
+						summary,
+						items,
+						slots: slots.map((slot) => {
+							const state = states.find((s) => s.slot === slot.slot)!;
+							return {
+								...slot,
+								...slotProgress(rows, state, at),
+								consented: state.consentedAt !== null,
+								finished: state.finishedAt !== null
+							};
+						})
+					};
+				})
 			);
 			return { studies, reviewers: await repository.reviewerAccounts() };
 		},
@@ -153,6 +200,42 @@ export function createStudyAdminService(
 				}
 			}
 			await repository.mapSlot(studyId, slot, userId);
+		},
+
+		async reassign(studyId, slot) {
+			const [states, rows] = await Promise.all([
+				repository.slotStates(studyId),
+				repository.listRows(studyId)
+			]);
+			const state = states.find((s) => s.slot === slot);
+			if (!state) throw new RuleViolationError(`Study ${studyId} has no slot ${slot}.`);
+			const at = now();
+			if (!slotProgress(rows, state, at).canReassign) {
+				throw new RuleViolationError(
+					`Slot ${slot} has nothing to reassign: it is not idle for a week, or has no unanswered items.`
+				);
+			}
+			const plan = planReassignment(rows, states, slot, at);
+			if (plan.moves.length > 0) await repository.moveAssignments(studyId, plan.moves);
+			return { moved: plan.moves.length, kept: plan.kept.length };
+		},
+
+		async exportStudy(studyId) {
+			const [rows, participants] = await Promise.all([
+				repository.exportRows(studyId),
+				repository.participantsExport(studyId)
+			]);
+			const reviews = rows.map((row) => {
+				const seconds = Math.round((row.submittedAt.getTime() - row.openedAt.getTime()) / 1000);
+				return { ...row, seconds, interrupted: seconds > INTERRUPTED_AFTER_SECONDS };
+			});
+			return { studyId, exportedAt: now(), reviews, participants };
+		},
+
+		async item(itemId) {
+			const found = await repository.item(itemId);
+			if (!found) throw new NotFoundError('Study item', itemId);
+			return found;
 		}
 	};
 }

@@ -129,6 +129,9 @@ export const manifestSchema = z.object({
 export type Manifest = z.infer<typeof manifestSchema>;
 export type ManifestItem = z.infer<typeof manifestItemSchema>;
 
+// The admin's reassign button: which slot's unanswered items to move.
+export const reassignFormSchema = z.object({ studyId: studyIdSchema, slot: slotSchema });
+
 // The admin's slot mapping form: an empty account unmaps the slot.
 export const mapSlotFormSchema = z.object({
 	studyId: studyIdSchema,
@@ -193,3 +196,17 @@ export const reviewFormSchema = z.object({
 
 export const pictureLevelSchema = z.enum(PICTURE_LEVELS);
 export const positionSchema = z.coerce.number().int().min(0).max(1000);
+
+// ---- Progress (protocol 4.1 and 5.1) ----
+
+// Estimated minutes per item by tier, from the protocol; the pilot replaces them.
+export const TIER_MINUTES: Record<(typeof STUDY_TIERS)[number], number> = {
+	S: 3,
+	M: 3.5,
+	L: 5,
+	XL: 12
+};
+// A list untouched for this long can have its unanswered items reassigned.
+export const IDLE_DAYS_TO_REASSIGN = 7;
+// A gap longer than this between opening and submitting an item counts as interrupted.
+export const INTERRUPTED_AFTER_SECONDS = 30 * 60;

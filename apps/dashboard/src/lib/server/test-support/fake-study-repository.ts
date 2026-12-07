@@ -72,6 +72,33 @@ export function fakeStudyAdminRepository(reviewers: ReviewerAccount[] = []) {
 		},
 		async mapSlot(studyId, slot, userId) {
 			accounts.set(key(studyId, slot), userId);
+		},
+		// Progress, reassignment and export are tested on their pure parts
+		// (study-progress.test.ts) and end to end; these stand-ins are enough here.
+		async slotStates(studyId) {
+			return (studies.get(studyId)?.lists ?? []).map((list) => ({
+				slot: list.slot,
+				consentedAt: null,
+				experienceAskedAt: null,
+				finishedAt: null,
+				createdAt: new Date(0)
+			}));
+		},
+		async listRows() {
+			return [];
+		},
+		async moveAssignments() {},
+		async items() {
+			return [];
+		},
+		async item() {
+			return undefined;
+		},
+		async exportRows() {
+			return [];
+		},
+		async participantsExport() {
+			return [];
 		}
 	};
 

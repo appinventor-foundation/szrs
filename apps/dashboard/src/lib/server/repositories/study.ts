@@ -2,10 +2,11 @@
 // Released under the Apache License, Version 2.0
 // http://www.apache.org/licenses/LICENSE-2.0
 
-import { and, asc, count, eq, isNotNull } from 'drizzle-orm';
-import type { Manifest, ManifestItem } from '#lib/schemas/study.js';
+import { and, asc, count, eq, isNotNull, max } from 'drizzle-orm';
+import type { Manifest, ManifestItem, StudyItem } from '#lib/schemas/study.js';
 import { isReviewer } from '#lib/server/auth/roles.js';
 import type { Database } from '#lib/server/db/client.js';
+import type { ListRow, Move, SlotState } from '#lib/server/services/study-progress.js';
 import {
 	studyAssignments,
 	studyItems,
@@ -38,6 +39,39 @@ export interface ReviewerAccount {
 	email: string;
 }
 
+// One answer with what the analysis needs about its item and slot. The
+// reviewer is the slot, never a name or email.
+export interface ExportRow {
+	studyId: string;
+	slot: string;
+	experience: string | null;
+	itemId: string;
+	kind: string;
+	programId: string;
+	tier: string;
+	seen: boolean;
+	modelId: string;
+	reassignedFrom: string | null;
+	semanticFaithful: number;
+	semanticComplete: number;
+	conceptFaithful: number;
+	conceptComplete: number;
+	conceptCount: string;
+	groupingComment: string | null;
+	useful: number;
+	comment: string | null;
+	openedAt: Date;
+	submittedAt: Date;
+}
+
+export interface ParticipantExport {
+	slot: string;
+	experience: string | null;
+	consentedAt: Date | null;
+	finishedAt: Date | null;
+	closingComment: string | null;
+}
+
 export interface StudyAdminRepository {
 	hasReviews(studyId: string): Promise<boolean>;
 	// Replaces the study's items, slots and lists with the manifest's, keeping
@@ -52,6 +86,15 @@ export interface StudyAdminRepository {
 	// Accounts with the reviewer role (and not admin) that are not banned.
 	reviewerAccounts(): Promise<ReviewerAccount[]>;
 	mapSlot(studyId: string, slot: string, userId: string | null): Promise<void>;
+	slotStates(studyId: string): Promise<SlotState[]>;
+	listRows(studyId: string): Promise<ListRow[]>;
+	// Moves unanswered items between slots, each to the end of its new list,
+	// in one transaction. The database refuses to move an answered item.
+	moveAssignments(studyId: string, moves: Move[]): Promise<void>;
+	items(studyId: string): Promise<StudyItem[]>;
+	item(itemId: string): Promise<StudyItem | undefined>;
+	exportRows(studyId: string): Promise<ExportRow[]>;
+	participantsExport(studyId: string): Promise<ParticipantExport[]>;
 }
 
 const itemRow = (studyId: string, item: ManifestItem) => ({
@@ -241,6 +284,146 @@ export function createStudyAdminRepository(db: Database): StudyAdminRepository {
 				.update(studyParticipants)
 				.set({ userId })
 				.where(and(eq(studyParticipants.studyId, studyId), eq(studyParticipants.slot, slot)));
+		},
+
+		async slotStates(studyId) {
+			return db
+				.select({
+					slot: studyParticipants.slot,
+					consentedAt: studyParticipants.consentedAt,
+					experienceAskedAt: studyParticipants.experienceAskedAt,
+					finishedAt: studyParticipants.finishedAt,
+					createdAt: studyParticipants.createdAt
+				})
+				.from(studyParticipants)
+				.where(eq(studyParticipants.studyId, studyId))
+				.orderBy(asc(studyParticipants.slot));
+		},
+
+		async listRows(studyId) {
+			const rows = await db
+				.select({
+					slot: studyAssignments.slot,
+					itemId: studyAssignments.itemId,
+					programId: studyItems.programId,
+					tier: studyItems.tier,
+					kind: studyItems.kind,
+					position: studyAssignments.position,
+					lastOpenedAt: studyAssignments.lastOpenedAt,
+					submittedAt: studyReviews.submittedAt
+				})
+				.from(studyAssignments)
+				.innerJoin(studyItems, eq(studyItems.id, studyAssignments.itemId))
+				.leftJoin(
+					studyReviews,
+					and(
+						eq(studyReviews.studyId, studyAssignments.studyId),
+						eq(studyReviews.slot, studyAssignments.slot),
+						eq(studyReviews.itemId, studyAssignments.itemId)
+					)
+				)
+				.where(eq(studyAssignments.studyId, studyId))
+				.orderBy(asc(studyAssignments.slot), asc(studyAssignments.position));
+			return rows.map((row) => ({ ...row, answered: row.submittedAt !== null }));
+		},
+
+		async moveAssignments(studyId, moves) {
+			await db.transaction(async (tx) => {
+				for (const move of moves) {
+					const [last] = await tx
+						.select({ position: max(studyAssignments.position) })
+						.from(studyAssignments)
+						.where(and(eq(studyAssignments.studyId, studyId), eq(studyAssignments.slot, move.to)));
+					await tx
+						.delete(studyAssignments)
+						.where(
+							and(
+								eq(studyAssignments.studyId, studyId),
+								eq(studyAssignments.slot, move.from),
+								eq(studyAssignments.itemId, move.itemId)
+							)
+						);
+					await tx.insert(studyAssignments).values({
+						studyId,
+						slot: move.to,
+						itemId: move.itemId,
+						position: (last?.position ?? 0) + 1,
+						reassignedFrom: move.from
+					});
+				}
+			});
+		},
+
+		async items(studyId) {
+			return db
+				.select()
+				.from(studyItems)
+				.where(eq(studyItems.studyId, studyId))
+				.orderBy(asc(studyItems.kind), asc(studyItems.programId));
+		},
+
+		async item(itemId) {
+			const [row] = await db.select().from(studyItems).where(eq(studyItems.id, itemId));
+			return row;
+		},
+
+		async exportRows(studyId) {
+			return db
+				.select({
+					studyId: studyReviews.studyId,
+					slot: studyReviews.slot,
+					experience: studyParticipants.experience,
+					itemId: studyReviews.itemId,
+					kind: studyItems.kind,
+					programId: studyItems.programId,
+					tier: studyItems.tier,
+					seen: studyItems.seen,
+					modelId: studyItems.modelId,
+					reassignedFrom: studyAssignments.reassignedFrom,
+					semanticFaithful: studyReviews.semanticFaithful,
+					semanticComplete: studyReviews.semanticComplete,
+					conceptFaithful: studyReviews.conceptFaithful,
+					conceptComplete: studyReviews.conceptComplete,
+					conceptCount: studyReviews.conceptCount,
+					groupingComment: studyReviews.groupingComment,
+					useful: studyReviews.useful,
+					comment: studyReviews.comment,
+					openedAt: studyReviews.openedAt,
+					submittedAt: studyReviews.submittedAt
+				})
+				.from(studyReviews)
+				.innerJoin(studyItems, eq(studyItems.id, studyReviews.itemId))
+				.innerJoin(
+					studyAssignments,
+					and(
+						eq(studyAssignments.studyId, studyReviews.studyId),
+						eq(studyAssignments.slot, studyReviews.slot),
+						eq(studyAssignments.itemId, studyReviews.itemId)
+					)
+				)
+				.innerJoin(
+					studyParticipants,
+					and(
+						eq(studyParticipants.studyId, studyReviews.studyId),
+						eq(studyParticipants.slot, studyReviews.slot)
+					)
+				)
+				.where(eq(studyReviews.studyId, studyId))
+				.orderBy(asc(studyReviews.slot), asc(studyAssignments.position));
+		},
+
+		async participantsExport(studyId) {
+			return db
+				.select({
+					slot: studyParticipants.slot,
+					experience: studyParticipants.experience,
+					consentedAt: studyParticipants.consentedAt,
+					finishedAt: studyParticipants.finishedAt,
+					closingComment: studyParticipants.closingComment
+				})
+				.from(studyParticipants)
+				.where(eq(studyParticipants.studyId, studyId))
+				.orderBy(asc(studyParticipants.slot));
 		}
 	};
 }

@@ -72,6 +72,8 @@ All forms post to actions and work without JavaScript, as the rest of the dashbo
 - **Export:** the reviews joined with the item's program, tier, seen or fresh, model and kind, and the reviewer slot (never a name or email), as CSV and JSON. The analysis in `apps/evals` reads the JSON.
 - Admins can open any item page to see what reviewers see, without it counting as a review.
 
+**As built (step 5, 2026-12-07).** As above, plus: a finished reviewer's slot never receives reassigned items; the preview is linked from an items table on `/admin/study` and records nothing; the CSV neutralises cells that would start a spreadsheet formula. The export file is `/admin/study/export/<study id>.csv` or `.json`.
+
 ## 7. Tests
 
 - **Unit:** the guard policy with the reviewer role; the services against fake repositories: where `/study` sends a reviewer, saving a review (validation, duplicate submit, an item not in the list), the manifest import (unknown kinds, missing pictures, a list naming an item twice, re-import after reviews), reassignment (idle threshold, distinct reviewers, no program twice, fewest minutes first), and the export's columns; the Zod schemas against the tables.
