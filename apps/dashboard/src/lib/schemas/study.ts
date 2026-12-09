@@ -199,12 +199,13 @@ export const positionSchema = z.coerce.number().int().min(0).max(1000);
 
 // ---- Progress (protocol 4.1 and 5.1) ----
 
-// Estimated minutes per item by tier, from the protocol; the pilot replaces them.
+// Minutes per item by tier, from the pilot of 2026-12-09 (protocol 4.1: S 2.1, M 4.3, L 5.5;
+// XL kept at 10, as the pilot timed one XL item at 7.3). apps/evals/study/assign.ts matches.
 export const TIER_MINUTES: Record<(typeof STUDY_TIERS)[number], number> = {
-	S: 3,
-	M: 3.5,
-	L: 5,
-	XL: 12
+	S: 2,
+	M: 4.5,
+	L: 5.5,
+	XL: 10
 };
 // A list untouched for this long can have its unanswered items reassigned.
 export const IDLE_DAYS_TO_REASSIGN = 7;

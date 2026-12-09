@@ -9,8 +9,9 @@
  */
 import type { CorpusProgram, Tier } from '../baseline/corpus/index.js';
 
-// Estimated minutes per item by tier (protocol 4.1); the dashboard's TIER_MINUTES matches.
-export const TIER_MINUTES: Record<Tier, number> = { S: 3, M: 3.5, L: 5, XL: 12 };
+// Minutes per item by tier, from the pilot of 2026-12-09 (protocol 4.1: S 2.1, M 4.3, L 5.5;
+// XL kept at 10, as the pilot timed one XL item at 7.3). The dashboard's TIER_MINUTES matches.
+export const TIER_MINUTES: Record<Tier, number> = { S: 2, M: 4.5, L: 5.5, XL: 10 };
 
 export type ItemKind = 'main' | 'warm-up' | 'known-bad' | 'reference' | 'seeded-colour';
 

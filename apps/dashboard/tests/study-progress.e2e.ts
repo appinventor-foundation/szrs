@@ -88,7 +88,7 @@ test('the admin follows progress and exports the answers by slot, never by name'
 	const r01 = slotRow(page, 'R01');
 	await expect(r01).toContainText('Yes');
 	await expect(r01).toContainText('2 of 3');
-	await expect(r01).toContainText('3.5');
+	await expect(r01).toContainText('4.5');
 	await expect(r01).toContainText('0 days');
 	await expect(slotRow(page, 'R02')).toContainText('No');
 	await expect(slotRow(page, 'R02')).toContainText('None');

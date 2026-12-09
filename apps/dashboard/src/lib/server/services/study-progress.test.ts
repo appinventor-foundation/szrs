@@ -42,7 +42,7 @@ describe('slotProgress', () => {
 
 		const progress = slotProgress(rows, state('R01'), now);
 
-		expect(progress.minutesLeft).toBe(12 + 3.5);
+		expect(progress.minutesLeft).toBe(10 + 4.5);
 		expect(progress.unanswered).toBe(2);
 		expect(progress.lastActivity).toEqual(daysAgo(1));
 		expect(progress.idleDays).toBe(1);
@@ -84,7 +84,7 @@ describe('planReassignment', () => {
 
 		const plan = planReassignment(rows, [state('R01'), active('R02'), active('R03')], 'R01', now);
 
-		// R03 has 3 minutes left, R02 has 5: x goes to R03 (now 6.5), then y to R02 (5 < 6.5).
+		// R03 has 2 minutes left, R02 has 5.5: x goes to R03 (now 6.5), then y to R02 (5.5 < 6.5).
 		expect(plan.moves).toEqual([
 			{ itemId: 'x', from: 'R01', to: 'R03' },
 			{ itemId: 'y', from: 'R01', to: 'R02' }
