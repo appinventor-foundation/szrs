@@ -65,6 +65,8 @@ All forms post to actions and work without JavaScript, as the rest of the dashbo
 
 **As built (step 4, 2026-12-07).** As above, with these details: `/study` itself shows the consent, experience and closing steps and redirects to the item page when an item is next; the instructions are open on the practice item and on `/study/instructions`; only the next unanswered item opens (answered and later positions go back to `/study`), which also keeps the list's order; an unknown or unassigned item's picture is a 404, never a 403, so it reveals nothing. Looked at in a real browser with the controls' pictures (warm-up page, level switch, fit to width, missing-answer errors, admin page).
 
+**Changed after the first pilot try (2026-12-09).** The user found that answers, the shown level and text carried over from one program to the next (the page component is reused across items; fixed by keying the page on the item), that fit-to-width seemed to do nothing on small pictures (it now appears only when a picture is wider than the page, with a note), that opening the instructions lost a half-answered program (they are now collapsible on every item page), and asked that answers wait until the Semantic and Concept levels have been seen (the submit button is disabled until then; this needs script, and without it the button stays usable).
+
 ## 6. The admin's page (`/(protected)/admin/study`)
 
 - **Import** the manifest (section 4).

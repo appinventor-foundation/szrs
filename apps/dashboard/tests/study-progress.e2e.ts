@@ -50,6 +50,9 @@ async function answer(browser: Browser, user: TestUser, count: number, comment =
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page).toHaveURL('/study/item/0');
 	for (let i = 0; i < count; i++) {
+		const levels = page.getByRole('radiogroup', { name: 'Level' });
+		await levels.getByText('Semantic').click();
+		await levels.getByText('Concept').click();
 		for (const name of [
 			'semanticFaithful',
 			'semanticComplete',

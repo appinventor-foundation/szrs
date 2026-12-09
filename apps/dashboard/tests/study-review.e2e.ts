@@ -15,13 +15,13 @@ import { createUser, type TestUser } from './support/users.js';
 
 const MODEL_NAMES = ['claude', 'haiku', 'gemini', 'gemma', 'known-bad', 'seeded', 'reference'];
 
-async function setUpStudy(admin: Page) {
+async function setUpStudy(admin: Page, manifest: unknown = studyManifest()) {
 	const reviewers = {
 		R01: await createUser(admin, { name: 'Rita Reviewer', role: 'reviewer' }),
 		R02: await createUser(admin, { name: 'Sam Reviewer', role: 'reviewer' })
 	};
 	await visit(admin, '/admin/study');
-	await admin.getByLabel('Manifest (JSON)').setInputFiles(manifestFile(studyManifest()));
+	await admin.getByLabel('Manifest (JSON)').setInputFiles(manifestFile(manifest));
 	await admin.getByRole('button', { name: 'Import' }).click();
 	await expect(admin.getByRole('status')).toContainText(`Imported ${studyId}`);
 	const table = admin.getByRole('table', { name: `Slots of ${studyId}` });
@@ -42,7 +42,15 @@ async function startAs(browser: import('@playwright/test').Browser, user: TestUs
 	return session;
 }
 
+// Answers can be sent only once the Semantic and Concept levels have been opened.
+async function openLevels(page: Page) {
+	const levels = page.getByRole('radiogroup', { name: 'Level' });
+	await levels.getByText('Semantic').click();
+	await levels.getByText('Concept').click();
+}
+
 async function answerAll(page: Page, rating = '4') {
+	await openLevels(page);
 	for (const name of [
 		'semanticFaithful',
 		'semanticComplete',
@@ -98,6 +106,16 @@ test('a reviewer consents, practises, answers, stops, resumes and finishes', asy
 	await expect(reviewer.getByRole('img', { name: 'Semantic level' })).toBeVisible();
 	await expectNoModelNames(reviewer);
 
+	// Answers wait until both the Semantic and the Concept level have been looked at.
+	const submit = reviewer.getByRole('button', { name: 'Submit and continue' });
+	await expect(submit).toBeDisabled();
+	await expect(
+		reviewer.getByText('Look at the Semantic and Concept levels before submitting.')
+	).toBeVisible();
+	await reviewer.getByRole('radiogroup', { name: 'Level' }).getByText('Concept').click();
+	await expect(reviewer.getByRole('img', { name: 'Concept level' })).toBeVisible();
+	await expect(submit).toBeEnabled();
+
 	// A missing answer keeps what was chosen and says what is missing.
 	await reviewer.locator('input[name=semanticFaithful][value="2"]').check();
 	await reviewer.getByLabel('What would you group differently? (optional)').fill('keep this');
@@ -142,6 +160,64 @@ test('a reviewer consents, practises, answers, stops, resumes and finishes', asy
 	await context.close();
 });
 
+test('each program starts afresh: nothing chosen, Detail first, instructions in place', async ({
+	page,
+	browser
+}) => {
+	const { R01 } = await setUpStudy(page);
+	const { context, page: reviewer } = await startAs(browser, R01);
+	await getThroughIntro(reviewer);
+
+	// Answer the practice program, leaving the Concept level and a fit choice showing.
+	await answerAll(reviewer, '4');
+	await reviewer.getByLabel('What would you group differently? (optional)').fill('group less');
+	await reviewer.getByRole('button', { name: 'Submit and continue' }).click();
+	await expect(reviewer).toHaveURL('/study/item/1');
+
+	await expect(reviewer.getByRole('heading', { name: 'Program 1 of 2' })).toBeVisible();
+	await expect(reviewer.locator('input[type=radio][name^=semantic]:checked')).toHaveCount(0);
+	await expect(reviewer.locator('input[type=radio][name=useful]:checked')).toHaveCount(0);
+	await expect(reviewer.locator('input[name=conceptCount]:checked')).toHaveCount(0);
+	await expect(reviewer.getByLabel('What would you group differently? (optional)')).toHaveValue('');
+	await expect(reviewer.getByRole('img', { name: 'Detail level' })).toBeVisible();
+	await expect(reviewer.getByRole('img', { name: 'Concept level' })).toBeHidden();
+	await expect(reviewer.getByRole('button', { name: 'Submit and continue' })).toBeDisabled();
+
+	// The instructions open on the page, so a half-answered program is not lost.
+	await reviewer.locator('input[name=semanticFaithful][value="3"]').check();
+	await reviewer.getByText('Instructions', { exact: true }).click();
+	await expect(reviewer.getByText('There are no right answers')).toBeVisible();
+	await expect(reviewer).toHaveURL('/study/item/1');
+	await expect(reviewer.locator('input[name=semanticFaithful][value="3"]')).toBeChecked();
+
+	// These pictures are small, so there is nothing to shrink.
+	await expect(reviewer.getByText('Shrink wide pictures to fit')).toHaveCount(0);
+	await context.close();
+});
+
+test('a picture wider than the page can be shrunk to fit', async ({ page, browser }) => {
+	const manifest = studyManifest();
+	manifest.items[1].pictures.detail = 'study/wide__detail.png';
+	const { R01 } = await setUpStudy(page, manifest);
+	const { context, page: reviewer } = await startAs(browser, R01);
+	await getThroughIntro(reviewer);
+	await answerAll(reviewer);
+	await reviewer.getByRole('button', { name: 'Submit and continue' }).click();
+	await expect(reviewer).toHaveURL('/study/item/1');
+
+	const detail = reviewer.getByRole('img', { name: 'Detail level' });
+	await expect(reviewer.getByText('Some pictures are wider than the page')).toBeVisible();
+	const frame = await reviewer
+		.getByRole('region', { name: 'The program and its zoom' })
+		.boundingBox();
+	expect((await detail.boundingBox())!.width).toBeGreaterThan(frame!.width);
+	await reviewer.getByText('Shrink wide pictures to fit').click();
+	await expect
+		.poll(async () => (await detail.boundingBox())!.width)
+		.toBeLessThanOrEqual(frame!.width);
+	await context.close();
+});
+
 test('answered and later items cannot be opened', async ({ page, browser }) => {
 	const { R01 } = await setUpStudy(page);
 	const { context, page: reviewer } = await startAs(browser, R01);
@@ -169,6 +245,7 @@ test('pictures go only to reviewers whose list has the item, and name no model',
 	await getThroughIntro(rita.page);
 	await answerAll(rita.page);
 	await rita.page.getByRole('button', { name: 'Submit and continue' }).click();
+	await expect(rita.page).toHaveURL('/study/item/1');
 	await answerAll(rita.page);
 	await rita.page.getByRole('button', { name: 'Submit and continue' }).click();
 	await expect(rita.page).toHaveURL('/study/item/2');

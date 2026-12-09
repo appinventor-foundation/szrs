@@ -33,7 +33,7 @@ export const actions: Actions = {
 	default: async (event) => {
 		const { userId, position } = context(event);
 		const form = parseForm(reviewFormSchema, await event.request.formData());
-		if (!form.ok) return fail(400, { errors: form.errors, values: form.values });
+		if (!form.ok) return fail(400, { position, errors: form.errors, values: form.values });
 		await mapDomainErrors(() => getStudyReviewService().submit(userId, position, form.data));
 		backToStudy();
 	}
