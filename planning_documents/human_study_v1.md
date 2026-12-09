@@ -62,13 +62,13 @@ Why `claude-haiku-5.5`: the user asked for the model with the best overall score
 
 40 programs, stratified by tier:
 
-| Tier      | Main set | Seen (existing corpus) | Fresh (to write) | Time per item (estimate) |
-| --------- | -------- | ---------------------- | ---------------- | ------------------------ |
-| S         | 14       | 8                      | 6                | 3 min                    |
-| M         | 14       | 7                      | 7                | 3.5 min                  |
-| L         | 9        | 4                      | 5                | 5 min                    |
-| XL        | 3        | 1 (`tic-tac-toe`)      | 2                | 10 to 15 min             |
-| **Total** | **40**   | **20**                 | **20**           | about 4.3 min on average |
+| Tier      | Main set | Seen (existing corpus) | Fresh (to write) | Time per item (estimate) | Measured in the pilot (2026-12-09) |
+| --------- | -------- | ---------------------- | ---------------- | ------------------------ | ---------------------------------- |
+| S         | 14       | 8                      | 6                | 3 min                    | 2.1 min (4 items)                  |
+| M         | 14       | 7                      | 7                | 3.5 min                  | 4.3 min (7 items)                  |
+| L         | 9        | 4                      | 5                | 5 min                    | 5.5 min (3 items)                  |
+| XL        | 3        | 1 (`tic-tac-toe`)      | 2                | 10 to 15 min             | 7.3 min (1 item)                   |
+| **Total** | **40**   | **20**                 | **20**           | about 4.3 min on average | about 4.1 min on average           |
 
 - **Seen programs are reported separately from fresh ones.** The prompts were changed in response to failures on the seen programs, so they may flatter the zooms. If seen and fresh differ, the fresh number is the honest one. One of the three XL programs is seen, so the XL cell is partly tuned.
 - **What fresh programs look like.** Realistic in shape for their tier: state kept in variables, loops and conditionals, procedures with arguments and returns, several stacks that do different jobs, and in L and XL several concerns in one program (input, rules, output, bookkeeping). Built only from the blocks the corpus already uses (`apps/evals/baseline/corpus/blocks.ts`), with names a person would choose. The two fresh XL programs have 200 to 400 blocks. Each program gets a provisional `expectedConcepts` range like the existing ones, so the concept-count answers can be set against it.
@@ -91,14 +91,14 @@ Each reviewer gets a **fixed list** of items, made before the study and sized by
 
 ### 5.2 The session
 
-| Step         | Time (estimate) | Content                                                                                                                                                                                                                                                                        |
-| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Consent      | 30 s            | Section 10. First visit only.                                                                                                                                                                                                                                                  |
-| Experience   | 10 s            | One optional question: "How long have you used block languages? Less than a year / 1 to 3 years / more than 3 years." First visit only.                                                                                                                                        |
-| Instructions | 2 min           | Section 5.3. Shown on the first visit, and available from every page afterwards.                                                                                                                                                                                               |
-| Warm-up      | 3 min           | One S item with the questions, not scored, the same for every reviewer, so the scale and the page are familiar before scoring starts. First visit only. It is `bus-fare`, a program written for it and none of the 40, so no reviewer sees a program twice (added 2026-12-07). |
-| Items        | the rest        | The reviewer list (section 5.1), with progress shown ("item 4 of 9").                                                                                                                                                                                                          |
-| Close        | 1 min           | Optional comment on the study itself, after the last item.                                                                                                                                                                                                                     |
+| Step         | Time (estimate)        | Content                                                                                                                                                                                                                                                                        |
+| ------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Consent      | 30 s                   | Section 10. First visit only.                                                                                                                                                                                                                                                  |
+| Experience   | 10 s                   | One optional question: "How long have you used block languages? Less than a year / 1 to 3 years / more than 3 years." First visit only.                                                                                                                                        |
+| Instructions | 2 min                  | Section 5.3. Shown on the first visit, and available from every page afterwards.                                                                                                                                                                                               |
+| Warm-up      | 3 min (pilot: about 9) | One S item with the questions, not scored, the same for every reviewer, so the scale and the page are familiar before scoring starts. First visit only. It is `bus-fare`, a program written for it and none of the 40, so no reviewer sees a program twice (added 2026-12-07). |
+| Items        | the rest               | The reviewer list (section 5.1), with progress shown ("item 4 of 9").                                                                                                                                                                                                          |
+| Close        | 1 min                  | Optional comment on the study itself, after the last item.                                                                                                                                                                                                                     |
 
 Time per item is recorded, so the pilot can correct the estimates in section 4.1.
 
@@ -159,14 +159,18 @@ The seeded items are real outputs, not edited ones. The main set will also conta
 
 ## 7. Reviews per item, list length and precision
 
-**Two reviews per main item:** 40 items × 2 = 80 main reviews. A reviewer list holds about 23 minutes of main items on average (5 or 6 items, fewer with an XL item), plus one control (about 3 minutes), plus the first-visit steps (about 6 minutes).
+**Two reviews per main item:** 40 items × 2 = 80 main reviews.
 
-| Reviewers who finish | Main items each | List length, with first-visit steps |
-| -------------------- | --------------- | ----------------------------------- |
-| 15                   | about 5.3       | about 30 minutes                    |
-| 12                   | about 6.7       | about 38 minutes                    |
+**From the pilot (2026-12-09; section 11).** With the measured times per tier (section 4.1), the 80 main reviews take about 325 minutes in all; each reviewer adds one control (about 4 minutes) and the first visit (consent, the experience question and the practice program, about 10 minutes: the practice program took about 9 minutes, not the 3 estimated, as it is where the instructions are read and the page learned). The two pilot reviewers' whole sessions took 42.7 and 40.7 minutes on 12-reviewer lists.
 
-These rest on the time estimates in section 4.1, which the pilot replaces. Lists are made after the pilot, for the number of reviewers actually recruited. With resuming, list length is a total, not a sitting.
+| Reviewers who finish | Main items each | Session, with the first visit |
+| -------------------- | --------------- | ----------------------------- |
+| 15                   | about 5.3       | about 36 minutes              |
+| 12                   | about 6.7       | about 42 minutes              |
+| 10                   | about 8         | about 47 minutes              |
+| 8                    | about 10        | about 55 minutes              |
+
+The pilot timed 17 items from two reviewers, with one XL item, so these are better estimates, not measurements of the study. The first estimates (before the pilot) were about 30 minutes for 15 reviewers and 38 for 12. Lists are made for the number of reviewers actually recruited. With resuming, a session is a total, not a sitting.
 
 **Why two reviews and not three.** The precision of the main result, the share of acceptable items, depends mostly on the number of items, not the number of reviewers per item: with 40 items its 95% interval is about ±15 percentage points around 50% (narrower further from 50%), with two reviews or with three. That is enough to tell "mostly good" from "mostly not", which is what phase 2 needs. What a second reviewer instead of a third costs: each item's own rating is noisier, so some items are misclassified either way, which widens the interval somewhat; there is no majority to break a disagreement; and agreement rests on 80 pairs. Three reviews per item at the same item count would need about 1.5 times the reviewer time (about 45 to 57 minutes per list).
 
@@ -228,6 +232,8 @@ Two reviewers do a full list before anyone else is invited. It checks:
 - that the controls behave (the known-bad rated low, the reference high).
 
 Pilot answers are not counted in the study if anything in the protocol changes after it. Changes made after the pilot are written into this document with the date.
+
+**Outcome (2026-12-09).** A first pilot (`2026-12-zoom-quality-pilot`) was used by the user to test the page and found that answers carried over between programs; the page was fixed and that study holds test answers only. The second pilot (`2026-12-zoom-quality-pilot-2`, the same items and lists) was answered by two reviewers in full (a third consented and answered nothing). Data and write-up: `apps/evals/results/2026-12-09-pilot-answers.json` and `2026-12-09-pilot.md`. What changed: the times in sections 4.1, 5.2 and 7. Nothing reviewers see or do changed; by the rule above the pilot answers are kept apart under their own study id and not counted, unless the user decides otherwise.
 
 ## 12. Tooling
 
