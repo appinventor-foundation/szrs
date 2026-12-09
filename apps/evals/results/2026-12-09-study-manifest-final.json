@@ -1,0 +1,790 @@
+{
+	"studyId": "2026-12-zoom-quality",
+	"items": [
+		{
+			"key": "bus-fare/deepseek-v4.1-flash-1017",
+			"kind": "warm-up",
+			"programId": "bus-fare",
+			"tier": "S",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/bus-fare__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/bus-fare__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/bus-fare__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "countdown/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "countdown",
+			"tier": "S",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/countdown__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/countdown__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/countdown__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "dice-game/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "dice-game",
+			"tier": "S",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/dice-game__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/dice-game__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/dice-game__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "greeting/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "greeting",
+			"tier": "S",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/greeting__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/greeting__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/greeting__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "largest/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "largest",
+			"tier": "S",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/largest__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/largest__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/largest__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "repeated-value/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "repeated-value",
+			"tier": "S",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/repeated-value__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/repeated-value__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/repeated-value__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "robot/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "robot",
+			"tier": "S",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/robot__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/robot__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/robot__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "sum-list/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "sum-list",
+			"tier": "S",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/sum-list__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/sum-list__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/sum-list__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "temperature/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "temperature",
+			"tier": "S",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/temperature__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/temperature__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/temperature__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "average-of-three/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "average-of-three",
+			"tier": "S",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/average-of-three__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/average-of-three__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/average-of-three__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "even-odd/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "even-odd",
+			"tier": "S",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/even-odd__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/even-odd__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/even-odd__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "password-check/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "password-check",
+			"tier": "S",
+			"seen": false,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/password-check__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/password-check__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/password-check__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "shopping-list/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "shopping-list",
+			"tier": "S",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/shopping-list__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/shopping-list__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/shopping-list__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "stopwatch/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "stopwatch",
+			"tier": "S",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/stopwatch__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/stopwatch__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/stopwatch__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "times-table/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "times-table",
+			"tier": "S",
+			"seen": false,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/times-table__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/times-table__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/times-table__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "bank-account/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "bank-account",
+			"tier": "M",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/bank-account__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/bank-account__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/bank-account__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "calculator/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "calculator",
+			"tier": "M",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/calculator__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/calculator__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/calculator__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "fizzbuzz/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "fizzbuzz",
+			"tier": "M",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/fizzbuzz__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/fizzbuzz__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/fizzbuzz__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "grade-report/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "grade-report",
+			"tier": "M",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/grade-report__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/grade-report__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/grade-report__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "guessing-game/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "guessing-game",
+			"tier": "M",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/guessing-game__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/guessing-game__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/guessing-game__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "quiz/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "quiz",
+			"tier": "M",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/quiz__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/quiz__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/quiz__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "shopping-receipt/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "shopping-receipt",
+			"tier": "M",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/shopping-receipt__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/shopping-receipt__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/shopping-receipt__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "parking-fee/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "parking-fee",
+			"tier": "M",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/parking-fee__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/parking-fee__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/parking-fee__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "prime-finder/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "prime-finder",
+			"tier": "M",
+			"seen": false,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/prime-finder__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/prime-finder__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/prime-finder__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "reading-log/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "reading-log",
+			"tier": "M",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/reading-log__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/reading-log__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/reading-log__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "rock-paper-scissors/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "rock-paper-scissors",
+			"tier": "M",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/rock-paper-scissors__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/rock-paper-scissors__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/rock-paper-scissors__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "savings-goal/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "savings-goal",
+			"tier": "M",
+			"seen": false,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/savings-goal__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/savings-goal__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/savings-goal__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "step-tracker/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "step-tracker",
+			"tier": "M",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/step-tracker__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/step-tracker__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/step-tracker__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "traffic-light/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "traffic-light",
+			"tier": "M",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/traffic-light__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/traffic-light__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/traffic-light__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "five-programs/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "five-programs",
+			"tier": "L",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/five-programs__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/five-programs__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/five-programs__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "inventory/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "inventory",
+			"tier": "L",
+			"seen": true,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/inventory__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/inventory__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/inventory__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "three-programs/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "three-programs",
+			"tier": "L",
+			"seen": true,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/three-programs__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/three-programs__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/three-programs__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "todo-manager/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "todo-manager",
+			"tier": "L",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/todo-manager__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/todo-manager__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/todo-manager__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "class-attendance/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "class-attendance",
+			"tier": "L",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/class-attendance__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/class-attendance__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/class-attendance__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "game-scoreboard/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "game-scoreboard",
+			"tier": "L",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/game-scoreboard__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/game-scoreboard__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/game-scoreboard__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "library-loans/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "library-loans",
+			"tier": "L",
+			"seen": false,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/library-loans__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/library-loans__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/library-loans__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "thermostat/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "thermostat",
+			"tier": "L",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/thermostat__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/thermostat__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/thermostat__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "vending-machine/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "vending-machine",
+			"tier": "L",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/vending-machine__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/vending-machine__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/vending-machine__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "tic-tac-toe/gemini-3.5-flash-lite",
+			"kind": "main",
+			"programId": "tic-tac-toe",
+			"tier": "XL",
+			"seen": true,
+			"modelId": "gemini-3.5-flash-lite",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/tic-tac-toe__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/tic-tac-toe__gemini-3.5-flash-lite__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/tic-tac-toe__gemini-3.5-flash-lite__v3__concept.png"
+			}
+		},
+		{
+			"key": "grid-robot/claude-haiku-5.5",
+			"kind": "main",
+			"programId": "grid-robot",
+			"tier": "XL",
+			"seen": false,
+			"modelId": "claude-haiku-5.5",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/grid-robot__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/grid-robot__claude-haiku-5.5__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/grid-robot__claude-haiku-5.5__v3__concept.png"
+			}
+		},
+		{
+			"key": "restaurant-orders/deepseek-v4.1-flash-1017",
+			"kind": "main",
+			"programId": "restaurant-orders",
+			"tier": "XL",
+			"seen": false,
+			"modelId": "deepseek-v4.1-flash-1017",
+			"pictures": {
+				"detail": "2026-12-07-study-zoom-pictures/restaurant-orders__detail.png",
+				"semantic": "2026-12-07-study-zoom-pictures/restaurant-orders__deepseek-v4.1-flash-1017__v3__semantic.png",
+				"concept": "2026-12-07-study-zoom-pictures/restaurant-orders__deepseek-v4.1-flash-1017__v3__concept.png"
+			}
+		},
+		{
+			"key": "calculator/gemma-4-26b-a4b-it",
+			"kind": "known-bad",
+			"programId": "calculator",
+			"tier": "M",
+			"seen": true,
+			"modelId": "gemma-4-26b-a4b-it",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/calculator__detail.png",
+				"semantic": "2026-12-06-study-controls-pictures/calculator__gemma-4-26b-a4b-it__v3__semantic.png",
+				"concept": "2026-12-06-study-controls-pictures/calculator__gemma-4-26b-a4b-it__v3__concept.png"
+			}
+		},
+		{
+			"key": "shopping-receipt/qwen3-coder-next",
+			"kind": "seeded-colour",
+			"programId": "shopping-receipt",
+			"tier": "M",
+			"seen": true,
+			"modelId": "qwen3-coder-next",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/shopping-receipt__detail.png",
+				"semantic": "2026-12-06-study-controls-pictures/shopping-receipt__qwen3-coder-next__v3__semantic.png",
+				"concept": "2026-12-06-study-controls-pictures/shopping-receipt__qwen3-coder-next__v3__concept.png"
+			}
+		},
+		{
+			"key": "fizzbuzz/qwen3-coder-next",
+			"kind": "seeded-colour",
+			"programId": "fizzbuzz",
+			"tier": "M",
+			"seen": true,
+			"modelId": "qwen3-coder-next",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/fizzbuzz__detail.png",
+				"semantic": "2026-12-06-study-controls-pictures/fizzbuzz__qwen3-coder-next__v3__semantic.png",
+				"concept": "2026-12-06-study-controls-pictures/fizzbuzz__qwen3-coder-next__v3__concept.png"
+			}
+		},
+		{
+			"key": "bank-account/gemma-4-26b-a4b-it",
+			"kind": "seeded-colour",
+			"programId": "bank-account",
+			"tier": "M",
+			"seen": true,
+			"modelId": "gemma-4-26b-a4b-it",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/bank-account__detail.png",
+				"semantic": "2026-12-06-study-controls-pictures/bank-account__gemma-4-26b-a4b-it__v3__semantic.png",
+				"concept": "2026-12-06-study-controls-pictures/bank-account__gemma-4-26b-a4b-it__v3__concept.png"
+			}
+		},
+		{
+			"key": "parking-fee/reference",
+			"kind": "reference",
+			"programId": "parking-fee",
+			"tier": "M",
+			"seen": false,
+			"modelId": "reference",
+			"pictures": {
+				"detail": "2026-12-06-study-controls-pictures/parking-fee__detail.png",
+				"semantic": "2026-12-06-study-controls-pictures/parking-fee__reference__v3__semantic.png",
+				"concept": "2026-12-06-study-controls-pictures/parking-fee__reference__v3__concept.png"
+			}
+		}
+	],
+	"lists": [
+		{
+			"slot": "R01",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"dice-game/gemini-3.5-flash-lite",
+				"stopwatch/deepseek-v4.1-flash-1017",
+				"fizzbuzz/gemini-3.5-flash-lite",
+				"shopping-receipt/qwen3-coder-next",
+				"countdown/deepseek-v4.1-flash-1017",
+				"three-programs/deepseek-v4.1-flash-1017",
+				"temperature/gemini-3.5-flash-lite",
+				"todo-manager/gemini-3.5-flash-lite"
+			]
+		},
+		{
+			"slot": "R02",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"restaurant-orders/deepseek-v4.1-flash-1017",
+				"calculator/gemma-4-26b-a4b-it",
+				"sum-list/deepseek-v4.1-flash-1017",
+				"traffic-light/deepseek-v4.1-flash-1017",
+				"robot/claude-haiku-5.5",
+				"class-attendance/claude-haiku-5.5"
+			]
+		},
+		{
+			"slot": "R03",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"fizzbuzz/qwen3-coder-next",
+				"game-scoreboard/deepseek-v4.1-flash-1017",
+				"repeated-value/gemini-3.5-flash-lite",
+				"inventory/claude-haiku-5.5",
+				"bank-account/claude-haiku-5.5",
+				"traffic-light/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R04",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"savings-goal/gemini-3.5-flash-lite",
+				"password-check/gemini-3.5-flash-lite",
+				"parking-fee/reference",
+				"reading-log/claude-haiku-5.5",
+				"rock-paper-scissors/deepseek-v4.1-flash-1017",
+				"times-table/gemini-3.5-flash-lite",
+				"vending-machine/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R05",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"greeting/claude-haiku-5.5",
+				"grade-report/claude-haiku-5.5",
+				"bank-account/gemma-4-26b-a4b-it",
+				"largest/deepseek-v4.1-flash-1017",
+				"guessing-game/deepseek-v4.1-flash-1017",
+				"step-tracker/claude-haiku-5.5",
+				"vending-machine/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R06",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"shopping-receipt/claude-haiku-5.5",
+				"bank-account/claude-haiku-5.5",
+				"calculator/gemma-4-26b-a4b-it",
+				"even-odd/deepseek-v4.1-flash-1017",
+				"quiz/gemini-3.5-flash-lite",
+				"five-programs/gemini-3.5-flash-lite",
+				"dice-game/gemini-3.5-flash-lite"
+			]
+		},
+		{
+			"slot": "R07",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"todo-manager/gemini-3.5-flash-lite",
+				"shopping-receipt/qwen3-coder-next",
+				"tic-tac-toe/gemini-3.5-flash-lite",
+				"shopping-list/claude-haiku-5.5",
+				"savings-goal/gemini-3.5-flash-lite"
+			]
+		},
+		{
+			"slot": "R08",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"thermostat/claude-haiku-5.5",
+				"guessing-game/deepseek-v4.1-flash-1017",
+				"parking-fee/reference",
+				"inventory/claude-haiku-5.5",
+				"robot/claude-haiku-5.5",
+				"calculator/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R09",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"times-table/gemini-3.5-flash-lite",
+				"shopping-receipt/claude-haiku-5.5",
+				"fizzbuzz/qwen3-coder-next",
+				"thermostat/claude-haiku-5.5",
+				"grade-report/claude-haiku-5.5",
+				"three-programs/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R10",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"sum-list/deepseek-v4.1-flash-1017",
+				"prime-finder/gemini-3.5-flash-lite",
+				"game-scoreboard/deepseek-v4.1-flash-1017",
+				"calculator/gemma-4-26b-a4b-it",
+				"reading-log/claude-haiku-5.5",
+				"average-of-three/claude-haiku-5.5",
+				"quiz/gemini-3.5-flash-lite"
+			]
+		},
+		{
+			"slot": "R11",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"bank-account/gemma-4-26b-a4b-it",
+				"countdown/deepseek-v4.1-flash-1017",
+				"stopwatch/deepseek-v4.1-flash-1017",
+				"fizzbuzz/gemini-3.5-flash-lite",
+				"library-loans/gemini-3.5-flash-lite",
+				"even-odd/deepseek-v4.1-flash-1017",
+				"temperature/gemini-3.5-flash-lite",
+				"class-attendance/claude-haiku-5.5"
+			]
+		},
+		{
+			"slot": "R12",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"parking-fee/reference",
+				"restaurant-orders/deepseek-v4.1-flash-1017",
+				"password-check/gemini-3.5-flash-lite",
+				"five-programs/gemini-3.5-flash-lite",
+				"prime-finder/gemini-3.5-flash-lite"
+			]
+		},
+		{
+			"slot": "R13",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"shopping-receipt/qwen3-coder-next",
+				"step-tracker/claude-haiku-5.5",
+				"grid-robot/claude-haiku-5.5",
+				"shopping-list/claude-haiku-5.5",
+				"repeated-value/gemini-3.5-flash-lite",
+				"parking-fee/deepseek-v4.1-flash-1017"
+			]
+		},
+		{
+			"slot": "R14",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"rock-paper-scissors/deepseek-v4.1-flash-1017",
+				"tic-tac-toe/gemini-3.5-flash-lite",
+				"calculator/gemma-4-26b-a4b-it",
+				"parking-fee/deepseek-v4.1-flash-1017",
+				"greeting/claude-haiku-5.5",
+				"average-of-three/claude-haiku-5.5"
+			]
+		},
+		{
+			"slot": "R15",
+			"items": [
+				"bus-fare/deepseek-v4.1-flash-1017",
+				"fizzbuzz/qwen3-coder-next",
+				"calculator/deepseek-v4.1-flash-1017",
+				"grid-robot/claude-haiku-5.5",
+				"largest/deepseek-v4.1-flash-1017",
+				"library-loans/gemini-3.5-flash-lite"
+			]
+		}
+	]
+}
